@@ -16,6 +16,14 @@ import { earthMaps } from '@civ-clone/civ1-earth-generator/EarthMaps';
 import HexOddRTopology from '@civ-clone/core-world/HexOddRTopology';
 import World from '@civ-clone/core-world/World';
 import { hexEarthMaps } from '@civ-clone/civ1-earth-generator/HexEarthMaps';
+import { distanceOn, startOn, tooClose } from '../registerCivilizationAllowed';
+import {
+  Roman,
+  Zulu,
+  Greek,
+  French,
+} from '@civ-clone/civ1-civilization/Civilizations';
+import { civilizationAllowed } from '@civ-clone/core-world-generator/Rules/CivilizationAllowed';
 import earthStartTiles from '../EarthStartTiles';
 import registerCiv1CityNames from '@civ-clone/civ1-civilization/registerCityNames';
 import { expect } from 'chai';
@@ -27,10 +35,21 @@ import { instance as leaderRegistryInstance } from '@civ-clone/core-civilization
 import { instance as traitRegistryInstance } from '@civ-clone/core-civilization/TraitRegistry';
 // As a game loads them: Civilization's own rules, then the add-on, then this glue.
 import '@civ-clone/civ1-civilization';
+import '@civ-clone/civ1-earth-generator/registerEarthStartTiles';
 import '@civ-clone/civilizations';
 import '../index';
 
 const civilizations = Object.values(Civilizations) as (typeof Civilization)[],
+  // Civilization II's, placed after the others, where they are (`EarthStartTiles`).
+  fromCiv2: (typeof Civilization)[] = [
+    Civilizations.Carthaginian,
+    Civilizations.Celtic,
+    Civilizations.Persian,
+    Civilizations.Spanish,
+  ],
+  spaced = earthStartTiles.filter(
+    ([CivilizationType]) => !fromCiv2.includes(CivilizationType)
+  ),
   leaders = Object.values(Leaders) as (typeof Leader)[],
   axes = [
     [Friendly, NormalAggression, Aggressive],
@@ -39,8 +58,8 @@ const civilizations = Object.values(Civilizations) as (typeof Civilization)[],
   ];
 
 describe('civilizations-civ1', (): void => {
-  it("registers the 12 civilizations after Civilization's own 14", (): void => {
-    expect(civilizations).to.have.lengthOf(12);
+  it("registers the 16 civilizations after Civilization's own 14", (): void => {
+    expect(civilizations).to.have.lengthOf(16);
 
     civilizations.forEach((CivilizationType) =>
       expect(
@@ -69,7 +88,7 @@ describe('civilizations-civ1', (): void => {
   });
 
   it("registers every leader, with one trait on each of Civ1's three axes", (): void => {
-    expect(leaders).to.have.lengthOf(20);
+    expect(leaders).to.have.lengthOf(25);
 
     leaders.forEach((LeaderType) => {
       expect(
@@ -99,7 +118,7 @@ describe('civilizations-civ1', (): void => {
       rows = map.terrain.split('\n'),
       starts = [
         ...map.startTiles.map(([, coordinates]) => coordinates),
-        ...earthStartTiles.map(([, startTiles]) => startTiles[size]),
+        ...spaced.map(([, startTiles]) => startTiles[size]),
       ];
 
     it(`starts each civilization on Grassland, Plains or River at ${map.width} x ${map.height}`, (): void => {
@@ -110,7 +129,7 @@ describe('civilizations-civ1', (): void => {
       });
     });
 
-    it(`keeps every start, Civilization's own included, at least 5 apart at ${map.width} x ${map.height}`, (): void => {
+    it(`keeps the 26 starts, Civilization's own included, at least 5 apart at ${map.width} x ${map.height}`, (): void => {
       starts.forEach((a, i) =>
         starts.slice(i + 1).forEach((b) => {
           const dx = Math.abs(a.x - b.x);
@@ -130,10 +149,10 @@ describe('civilizations-civ1', (): void => {
       gap = map.generatorId === 'earth-civ5' && width === 56 ? 4 : 5,
       starts = [
         ...map.startTiles.map(([, coordinates]) => coordinates),
-        ...earthStartTiles.map(([, startTiles]) => startTiles[key]),
+        ...spaced.map(([, startTiles]) => startTiles[key]),
       ];
 
-    it(`keeps every start, Civilization's own included, at least ${gap} hexes apart on ${key}`, (): void => {
+    it(`keeps the 26 starts, Civilization's own included, at least ${gap} hexes apart on ${key}`, (): void => {
       expect(starts).to.have.lengthOf(26);
 
       starts.forEach(({ x, y }) => {
@@ -180,6 +199,162 @@ describe('civilizations-civ1', (): void => {
           )
       ).to.have.lengthOf(1)
     );
+  });
+
+  [
+    ...earthMaps.map(({ width, height, startTiles }) => ({
+      map: { topologyId: 'square', generatorId: 'earth', width, height },
+      startTiles,
+    })),
+    ...hexEarthMaps.map(
+      ({ generatorId, map: { width, height }, startTiles }) => ({
+        map: { topologyId: 'hex-odd-r', generatorId, width, height },
+        startTiles,
+      })
+    ),
+  ].forEach(({ map, startTiles }) => {
+    const name = `${map.topologyId}/${map.generatorId}/${map.width}x${map.height}`;
+
+    it(`starts Civilization II's four off every other start, and its neighbours, on ${name}`, (): void => {
+      const others = [
+        ...startTiles.map(([, coordinates]) => coordinates),
+        ...earthStartTiles
+          .filter(([CivilizationType]) => !fromCiv2.includes(CivilizationType))
+          .map(([CivilizationType]) => startOn(CivilizationType, map)!),
+      ];
+
+      fromCiv2.forEach((CivilizationType, index) => {
+        const start = startOn(CivilizationType, map);
+
+        expect(start, CivilizationType.name).to.not.null;
+        [
+          ...others,
+          ...fromCiv2.slice(0, index).map((Other) => startOn(Other, map)!),
+        ].forEach((other) =>
+          expect(
+            distanceOn(map, start!, other),
+            CivilizationType.name
+          ).to.be.at.least(2)
+        );
+      });
+    });
+
+    it(`lets a civilization play beside another only if their starts are far enough apart, one of them the add-on's, on ${name}`, (): void => {
+      [...civilizations, Roman, Zulu, Greek, French].forEach(
+        (CivilizationType) =>
+          expect(startOn(CivilizationType, map), CivilizationType.name).to.not
+            .null
+      );
+
+      [...civilizations, Roman, Zulu, Greek, French].forEach((A) =>
+        [...civilizations, Roman, Zulu, Greek, French].forEach((B) => {
+          if (A === B) {
+            return;
+          }
+
+          const a = startOn(A, map),
+            b = startOn(B, map),
+            apart =
+              !(civilizations.includes(A) || civilizations.includes(B)) ||
+              a === null ||
+              b === null ||
+              distanceOn(map, a, b) > tooClose;
+
+          expect(
+            civilizationAllowed(A, [B], map),
+            `${A.name} beside ${B.name}`
+          ).to.equal(apart);
+        })
+      );
+    });
+  });
+
+  it("measures as Civilization does: the longer axis plus half the shorter, the short way round, and hexes' steps", (): void => {
+    const square = {
+        topologyId: 'square',
+        generatorId: 'earth',
+        width: 80,
+        height: 50,
+      },
+      hex = {
+        topologyId: 'hex-odd-r',
+        generatorId: 'earth',
+        width: 80,
+        height: 52,
+      };
+
+    expect(distanceOn(square, { x: 10, y: 10 }, { x: 14, y: 11 })).to.equal(4);
+    expect(distanceOn(square, { x: 10, y: 10 }, { x: 13, y: 13 })).to.equal(4);
+    expect(distanceOn(square, { x: 1, y: 10 }, { x: 78, y: 10 })).to.equal(3);
+    expect(distanceOn(square, { x: 5, y: 1 }, { x: 5, y: 48 })).to.equal(3);
+    expect(distanceOn(hex, { x: 10, y: 10 }, { x: 13, y: 10 })).to.equal(3);
+    expect(distanceOn(hex, { x: 1, y: 10 }, { x: 78, y: 10 })).to.equal(3);
+    expect(tooClose).to.equal(4);
+  });
+
+  it('keeps known neighbours apart on each grid, and lets Huge hexes hold Carthage and Rome', (): void => {
+    const map = (topologyId: string, width: number, height: number) => ({
+      topologyId,
+      generatorId: 'earth',
+      width,
+      height,
+    });
+
+    expect(
+      civilizationAllowed(
+        Civilizations.Persian,
+        [Civilizations.Spanish],
+        map('square', 80, 50)
+      )
+    ).to.true;
+    expect(
+      civilizationAllowed(
+        Civilizations.Spanish,
+        [French],
+        map('square', 104, 65)
+      )
+    ).to.false;
+    expect(
+      civilizationAllowed(
+        Civilizations.Celtic,
+        [French],
+        map('hex-odd-r', 80, 52)
+      )
+    ).to.false;
+    expect(
+      civilizationAllowed(
+        Civilizations.Carthaginian,
+        [Roman],
+        map('hex-odd-r', 128, 80)
+      )
+    ).to.true;
+    // A square Earth size without a map of its own is played on the original's.
+    expect(
+      civilizationAllowed(
+        Civilizations.Carthaginian,
+        [Roman],
+        map('square', 100, 60)
+      )
+    ).to.false;
+  });
+
+  it('keeps the Carthaginians off Normal Earth beside the Romans, and lets them both play on a random map', (): void => {
+    const earth = {
+        topologyId: 'square',
+        generatorId: 'earth',
+        width: 80,
+        height: 50,
+      },
+      random = { ...earth, generatorId: null };
+
+    expect(civilizationAllowed(Civilizations.Carthaginian, [Roman], earth)).to
+      .false;
+    expect(civilizationAllowed(Roman, [Civilizations.Carthaginian], earth)).to
+      .false;
+    expect(civilizationAllowed(Civilizations.Carthaginian, [Zulu], earth)).to
+      .true;
+    expect(civilizationAllowed(Civilizations.Carthaginian, [Roman], random)).to
+      .true;
   });
 
   // Civ1's spare names go to any civilization that has run out of its own, so one of these there could name two cities.

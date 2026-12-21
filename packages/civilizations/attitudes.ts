@@ -1,10 +1,13 @@
 import {
   AmulyatKhergyntov,
+  Brennus,
   GajahMada,
   Gitarja,
   HaileSelassie,
+  HannibalBarca,
   HaraldHardrada,
   HuaynaCapac,
+  IsabellaI,
   JayavarmanVII,
   JohnCurtin,
   MansaMusa,
@@ -14,11 +17,13 @@ import {
   OdaNobunaga,
   Pachacuti,
   PedroII,
+  PhilipII,
   RagnarLodbrok,
   SittingBull,
   SundiataKeita,
   SuryavarmanII,
   TokugawaIeyasu,
+  XerxesI,
 } from './Leaders';
 import Aggressive from '@civ-clone/base-leader-trait-aggression/Aggression/Aggressive';
 import Civilized from '@civ-clone/base-leader-trait-militarism/Militarism/Civilized';
@@ -45,8 +50,9 @@ export type AttitudeTrait =
 /**
  * Each leader's attitudes, on the three axes Civilization and Civilization II both give their leaders: aggression
  *  (Friendly to Aggressive), development (Perfectionist to Expansionist) and militarism (Militaristic to Civilized).
- *  These leaders are in neither original game's lists, so they're drawn from how later Civilization games play them
- *  (civ-clone/web-renderer#466). Each rule set's personality rules act on them.
+ *  Most of these leaders are in neither original game's lists, so they're drawn from how later Civilization games play
+ *  them (civ-clone/web-renderer#466). Hannibal Barca, Brennus, Xerxes I and Isabella I have Civilization II's, from its
+ *  leaders' attack, expand and civilize, and Philip II has Isabella's. Each rule set's personality rules act on them.
  */
 export const attitudes: [
   typeof Leader,
@@ -74,6 +80,11 @@ export const attitudes: [
   [TokugawaIeyasu, NormalAggression, Perfectionist, Militaristic],
   [JohnCurtin, Friendly, Expansionist, NormalMilitarism],
   [AmulyatKhergyntov, Aggressive, NormalDevelopment, Militaristic],
+  [HannibalBarca, NormalAggression, NormalDevelopment, Militaristic],
+  [Brennus, Friendly, Expansionist, NormalMilitarism],
+  [XerxesI, NormalAggression, Perfectionist, NormalMilitarism],
+  [IsabellaI, Friendly, Expansionist, Militaristic],
+  [PhilipII, Friendly, Expansionist, Militaristic],
 ];
 
 export default attitudes;

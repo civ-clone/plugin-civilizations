@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Chukchi = exports.Australian = exports.Japanese = exports.Indonesian = exports.Khmer = exports.Viking = exports.Ethiopian = exports.Kongo = exports.Malian = exports.Brazilian = exports.Inca = exports.Sioux = void 0;
+exports.Spanish = exports.Persian = exports.Celtic = exports.Carthaginian = exports.Chukchi = exports.Australian = exports.Japanese = exports.Indonesian = exports.Khmer = exports.Viking = exports.Ethiopian = exports.Kongo = exports.Malian = exports.Brazilian = exports.Inca = exports.Sioux = void 0;
 var Sioux_1 = require("@civ-clone/base-civilization-sioux/Sioux");
 Object.defineProperty(exports, "Sioux", { enumerable: true, get: function () { return Sioux_1.Sioux; } });
 var Inca_1 = require("@civ-clone/base-civilization-inca/Inca");
@@ -25,4 +25,12 @@ var Australian_1 = require("@civ-clone/base-civilization-australian/Australian")
 Object.defineProperty(exports, "Australian", { enumerable: true, get: function () { return Australian_1.Australian; } });
 var Chukchi_1 = require("@civ-clone/base-civilization-chukchi/Chukchi");
 Object.defineProperty(exports, "Chukchi", { enumerable: true, get: function () { return Chukchi_1.Chukchi; } });
+var Carthaginian_1 = require("@civ-clone/base-civilization-carthaginian/Carthaginian");
+Object.defineProperty(exports, "Carthaginian", { enumerable: true, get: function () { return Carthaginian_1.Carthaginian; } });
+var Celtic_1 = require("@civ-clone/base-civilization-celtic/Celtic");
+Object.defineProperty(exports, "Celtic", { enumerable: true, get: function () { return Celtic_1.Celtic; } });
+var Persian_1 = require("@civ-clone/base-civilization-persian/Persian");
+Object.defineProperty(exports, "Persian", { enumerable: true, get: function () { return Persian_1.Persian; } });
+var Spanish_1 = require("@civ-clone/base-civilization-spanish/Spanish");
+Object.defineProperty(exports, "Spanish", { enumerable: true, get: function () { return Spanish_1.Spanish; } });
 //# sourceMappingURL=Civilizations.js.map

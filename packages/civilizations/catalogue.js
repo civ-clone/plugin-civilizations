@@ -5,7 +5,7 @@ const Civilizations_1 = require("./Civilizations");
 const Leaders_1 = require("./Leaders");
 /**
  * Every civilization the add-on can bring, with its leaders, in the order they're registered: a random draw picks from
- *  the registry in that order, so changing it changes which civilizations a seeded game gets.
+ *  the registry in that order, so changing it changes which civilizations a seeded game gets. New ones go at the end.
  */
 exports.catalogue = [
     [Civilizations_1.Sioux, [Leaders_1.SittingBull]],
@@ -20,6 +20,10 @@ exports.catalogue = [
     [Civilizations_1.Japanese, [Leaders_1.OdaNobunaga, Leaders_1.TokugawaIeyasu]],
     [Civilizations_1.Australian, [Leaders_1.JohnCurtin]],
     [Civilizations_1.Chukchi, [Leaders_1.AmulyatKhergyntov]],
+    [Civilizations_1.Carthaginian, [Leaders_1.HannibalBarca]],
+    [Civilizations_1.Celtic, [Leaders_1.Brennus]],
+    [Civilizations_1.Persian, [Leaders_1.XerxesI]],
+    [Civilizations_1.Spanish, [Leaders_1.IsabellaI, Leaders_1.PhilipII]],
 ];
 exports.default = exports.catalogue;
 //# sourceMappingURL=catalogue.js.map

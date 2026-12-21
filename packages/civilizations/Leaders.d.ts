@@ -18,3 +18,8 @@ export { OdaNobunaga } from '@civ-clone/base-civilization-japanese/Leaders/OdaNo
 export { TokugawaIeyasu } from '@civ-clone/base-civilization-japanese/Leaders/TokugawaIeyasu';
 export { JohnCurtin } from '@civ-clone/base-civilization-australian/Leaders/JohnCurtin';
 export { AmulyatKhergyntov } from '@civ-clone/base-civilization-chukchi/Leaders/AmulyatKhergyntov';
+export { HannibalBarca } from '@civ-clone/base-civilization-carthaginian/Leaders/HannibalBarca';
+export { Brennus } from '@civ-clone/base-civilization-celtic/Leaders/Brennus';
+export { XerxesI } from '@civ-clone/base-civilization-persian/Leaders/XerxesI';
+export { IsabellaI } from '@civ-clone/base-civilization-spanish/Leaders/IsabellaI';
+export { PhilipII } from '@civ-clone/base-civilization-spanish/Leaders/PhilipII';

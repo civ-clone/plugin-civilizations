@@ -17,6 +17,8 @@ import {
 import {
   Australian,
   Brazilian,
+  Carthaginian,
+  Celtic,
   Chukchi,
   Ethiopian,
   Inca,
@@ -25,7 +27,9 @@ import {
   Khmer,
   Kongo,
   Malian,
+  Persian,
   Sioux,
+  Spanish,
   Viking,
 } from '@civ-clone/civilizations/Civilizations';
 import added from '@civ-clone/civilizations/added';
@@ -51,6 +55,10 @@ export const borrowedThemes: Map<typeof Civilization, typeof Civilization> =
     [Malian, Roman],
     [Sioux, Egyptian],
     [Viking, Russian],
+    [Carthaginian, Egyptian],
+    [Celtic, English],
+    [Persian, Babylonian],
+    [Spanish, Roman],
   ]);
 
 /** A national theme for each of `civilizations`, the add-on's that the game didn't have. */

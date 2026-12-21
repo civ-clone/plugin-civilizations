@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AmulyatKhergyntov = exports.JohnCurtin = exports.TokugawaIeyasu = exports.OdaNobunaga = exports.Gitarja = exports.GajahMada = exports.SuryavarmanII = exports.JayavarmanVII = exports.HaraldHardrada = exports.RagnarLodbrok = exports.HaileSelassie = exports.MenelikII = exports.NzingaMbande = exports.MvembaANzinga = exports.SundiataKeita = exports.MansaMusa = exports.PedroII = exports.HuaynaCapac = exports.Pachacuti = exports.SittingBull = void 0;
+exports.PhilipII = exports.IsabellaI = exports.XerxesI = exports.Brennus = exports.HannibalBarca = exports.AmulyatKhergyntov = exports.JohnCurtin = exports.TokugawaIeyasu = exports.OdaNobunaga = exports.Gitarja = exports.GajahMada = exports.SuryavarmanII = exports.JayavarmanVII = exports.HaraldHardrada = exports.RagnarLodbrok = exports.HaileSelassie = exports.MenelikII = exports.NzingaMbande = exports.MvembaANzinga = exports.SundiataKeita = exports.MansaMusa = exports.PedroII = exports.HuaynaCapac = exports.Pachacuti = exports.SittingBull = void 0;
 var SittingBull_1 = require("@civ-clone/base-civilization-sioux/Leaders/SittingBull");
 Object.defineProperty(exports, "SittingBull", { enumerable: true, get: function () { return SittingBull_1.SittingBull; } });
 var Pachacuti_1 = require("@civ-clone/base-civilization-inca/Leaders/Pachacuti");
@@ -41,4 +41,14 @@ var JohnCurtin_1 = require("@civ-clone/base-civilization-australian/Leaders/John
 Object.defineProperty(exports, "JohnCurtin", { enumerable: true, get: function () { return JohnCurtin_1.JohnCurtin; } });
 var AmulyatKhergyntov_1 = require("@civ-clone/base-civilization-chukchi/Leaders/AmulyatKhergyntov");
 Object.defineProperty(exports, "AmulyatKhergyntov", { enumerable: true, get: function () { return AmulyatKhergyntov_1.AmulyatKhergyntov; } });
+var HannibalBarca_1 = require("@civ-clone/base-civilization-carthaginian/Leaders/HannibalBarca");
+Object.defineProperty(exports, "HannibalBarca", { enumerable: true, get: function () { return HannibalBarca_1.HannibalBarca; } });
+var Brennus_1 = require("@civ-clone/base-civilization-celtic/Leaders/Brennus");
+Object.defineProperty(exports, "Brennus", { enumerable: true, get: function () { return Brennus_1.Brennus; } });
+var XerxesI_1 = require("@civ-clone/base-civilization-persian/Leaders/XerxesI");
+Object.defineProperty(exports, "XerxesI", { enumerable: true, get: function () { return XerxesI_1.XerxesI; } });
+var IsabellaI_1 = require("@civ-clone/base-civilization-spanish/Leaders/IsabellaI");
+Object.defineProperty(exports, "IsabellaI", { enumerable: true, get: function () { return IsabellaI_1.IsabellaI; } });
+var PhilipII_1 = require("@civ-clone/base-civilization-spanish/Leaders/PhilipII");
+Object.defineProperty(exports, "PhilipII", { enumerable: true, get: function () { return PhilipII_1.PhilipII; } });
 //# sourceMappingURL=Leaders.js.map

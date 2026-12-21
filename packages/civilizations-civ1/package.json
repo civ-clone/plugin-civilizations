@@ -14,7 +14,8 @@
   "civ-clone": {
     "when": [
       "@civ-clone/civilizations",
-      "@civ-clone/civ1-civilization"
+      "@civ-clone/civ1-civilization",
+      "@civ-clone/civ1-earth-generator"
     ]
   },
   "peerDependencies": {

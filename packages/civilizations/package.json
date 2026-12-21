@@ -14,7 +14,10 @@
   "civ-clone": {
     "addOn": {
       "id": "civilizations"
-    }
+    },
+    "conflicts": [
+      "@civ-clone/civ2-civilization"
+    ]
   },
   "peerDependencies": {
     "@civ-clone/base-civilization-australian": "^0.1.1",

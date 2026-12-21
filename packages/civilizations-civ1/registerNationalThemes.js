@@ -27,6 +27,10 @@ exports.borrowedThemes = new Map([
     [Civilizations_2.Malian, Civilizations_1.Roman],
     [Civilizations_2.Sioux, Civilizations_1.Egyptian],
     [Civilizations_2.Viking, Civilizations_1.Russian],
+    [Civilizations_2.Carthaginian, Civilizations_1.Egyptian],
+    [Civilizations_2.Celtic, Civilizations_1.English],
+    [Civilizations_2.Persian, Civilizations_1.Babylonian],
+    [Civilizations_2.Spanish, Civilizations_1.Roman],
 ]);
 /** A national theme for each of `civilizations`, the add-on's that the game didn't have. */
 const registerNationalThemes = (attributeRegistry = AttributeRegistry_1.instance, civilizations = added_1.default) => [...exports.borrowedThemes]

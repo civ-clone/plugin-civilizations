@@ -1,4 +1,12 @@
 import {
+  AttributeRegistry,
+  instance as attributeRegistryInstance,
+} from '@civ-clone/core-civilization/AttributeRegistry';
+import {
+  CityNameRegistry,
+  instance as cityNameRegistryInstance,
+} from '@civ-clone/core-civilization/CityNameRegistry';
+import {
   CivilizationRegistry,
   instance as civilizationRegistryInstance,
 } from '@civ-clone/core-civilization/CivilizationRegistry';
@@ -10,12 +18,17 @@ import {
   TraitRegistry,
   instance as traitRegistryInstance,
 } from '@civ-clone/core-civilization/TraitRegistry';
+import Attribute from '@civ-clone/core-civilization/Attribute';
+import CityName from '@civ-clone/core-civilization/CityName';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import attitudes from './attitudes';
 import catalogue from './catalogue';
+import classOnly from './classOnly';
 
 /** The registries `register` fills, named after `Game`'s slots, so a loader can pass its game. */
 export interface Registries {
+  attributes: AttributeRegistry;
+  cityNames: CityNameRegistry;
   civilizations: CivilizationRegistry;
   leaders: LeaderRegistry;
   traits: TraitRegistry;
@@ -36,10 +49,13 @@ export const lacking = (
 
 /**
  * Each civilization the game's rules lack, its leaders and their attitudes, into `game`'s registries, in the
- *  catalogue's order. Returns the civilizations added, for the glue packages to give them what their rule set needs.
+ *  catalogue's order, with the attributes and city names of those whose packages register none (`classOnly`), but
+ *  for a city name the game has already. Returns the civilizations added, for the glue packages to give them what their rule set needs.
  */
 export const register = (
   game: Registries = {
+    attributes: attributeRegistryInstance,
+    cityNames: cityNameRegistryInstance,
     civilizations: civilizationRegistryInstance,
     leaders: leaderRegistryInstance,
     traits: traitRegistryInstance,
@@ -52,6 +68,25 @@ export const register = (
 
   game.civilizations.register(...added);
   game.leaders.register(...leaders);
+
+  classOnly
+    .filter(([CivilizationType]) => added.includes(CivilizationType))
+    .forEach(([CivilizationType, attributes, cityNames]) => {
+      Object.entries(attributes).forEach(([name, value]) =>
+        game.attributes.register(new Attribute(CivilizationType, name, value))
+      );
+
+      // A name the game has already (one of Civilization's spare names, say) would name two cities.
+      const taken = game.cityNames.entries().map((cityName) => cityName.name());
+
+      cityNames.forEach(
+        (name, index) =>
+          taken.includes(name) ||
+          game.cityNames.register(
+            new CityName(name, CivilizationType, index === 0)
+          )
+      );
+    });
 
   attitudes
     .filter(([LeaderType]) => leaders.includes(LeaderType))

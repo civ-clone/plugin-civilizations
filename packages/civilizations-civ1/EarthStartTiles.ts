@@ -11,6 +11,10 @@ import {
   Japanese,
   Australian,
   Chukchi,
+  Carthaginian,
+  Celtic,
+  Persian,
+  Spanish,
 } from '@civ-clone/civilizations/Civilizations';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile';
@@ -18,6 +22,11 @@ import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile
 // Each civilization's start on every Earth map, from civ1-earth-generator's `tools/earth-maps/world-civilizations.json`
 //  and, on the hexagonal grid, `world-civilizations-hex.json`. They were placed together with Civilization's own 14, at
 //  least 5 tiles from any other (4 hexes on Civilization V's Tiny Earth).
+//
+// The Carthaginians, Celts, Persians and Spanish, Civilization II's, were placed afterwards with the others where they
+//  are: each on the Grassland, Plains or River nearest its capital (Carthage, Bibracte, Persepolis, Madrid), off every
+//  other start and its neighbours. Many are too close to a neighbour's start to play beside it there, which
+//  `registerCivilizationAllowed` sees to.
 export const earthStartTiles: [typeof Civilization, StartTilesBySize][] = [
   [
     Sioux,
@@ -233,6 +242,78 @@ export const earthStartTiles: [typeof Civilization, StartTilesBySize][] = [
       'hex-odd-r/earth-civ5/80x52': { x: 75, y: 5 },
       'hex-odd-r/earth-civ5/104x64': { x: 98, y: 7 },
       'hex-odd-r/earth-civ5/128x80': { x: 121, y: 8 },
+    },
+  ],
+  [
+    Carthaginian,
+    {
+      '80x50': { x: 37, y: 22 },
+      '104x65': { x: 48, y: 29 },
+      '128x80': { x: 59, y: 35 },
+      'hex-odd-r/earth/56x36': { x: 26, y: 16 },
+      'hex-odd-r/earth/66x42': { x: 30, y: 19 },
+      'hex-odd-r/earth/80x52': { x: 37, y: 24 },
+      'hex-odd-r/earth/104x64': { x: 47, y: 29 },
+      'hex-odd-r/earth/128x80': { x: 59, y: 35 },
+      'hex-odd-r/earth-civ5/56x36': { x: 27, y: 13 },
+      'hex-odd-r/earth-civ5/66x42': { x: 31, y: 15 },
+      'hex-odd-r/earth-civ5/80x52': { x: 37, y: 18 },
+      'hex-odd-r/earth-civ5/104x64': { x: 49, y: 23 },
+      'hex-odd-r/earth-civ5/128x80': { x: 62, y: 28 },
+    },
+  ],
+  [
+    Celtic,
+    {
+      '80x50': { x: 35, y: 17 },
+      '104x65': { x: 45, y: 22 },
+      '128x80': { x: 55, y: 26 },
+      'hex-odd-r/earth/56x36': { x: 23, y: 12 },
+      'hex-odd-r/earth/66x42': { x: 27, y: 14 },
+      'hex-odd-r/earth/80x52': { x: 33, y: 16 },
+      'hex-odd-r/earth/104x64': { x: 45, y: 22 },
+      'hex-odd-r/earth/128x80': { x: 55, y: 27 },
+      'hex-odd-r/earth-civ5/56x36': { x: 24, y: 11 },
+      'hex-odd-r/earth-civ5/66x42': { x: 31, y: 9 },
+      'hex-odd-r/earth-civ5/80x52': { x: 39, y: 16 },
+      'hex-odd-r/earth-civ5/104x64': { x: 48, y: 18 },
+      'hex-odd-r/earth-civ5/128x80': { x: 60, y: 20 },
+    },
+  ],
+  [
+    Persian,
+    {
+      '80x50': { x: 48, y: 22 },
+      '104x65': { x: 62, y: 29 },
+      '128x80': { x: 76, y: 36 },
+      'hex-odd-r/earth/56x36': { x: 33, y: 16 },
+      'hex-odd-r/earth/66x42': { x: 39, y: 19 },
+      'hex-odd-r/earth/80x52': { x: 47, y: 23 },
+      'hex-odd-r/earth/104x64': { x: 61, y: 29 },
+      'hex-odd-r/earth/128x80': { x: 76, y: 36 },
+      'hex-odd-r/earth-civ5/56x36': { x: 34, y: 13 },
+      'hex-odd-r/earth-civ5/66x42': { x: 40, y: 16 },
+      'hex-odd-r/earth-civ5/80x52': { x: 49, y: 21 },
+      'hex-odd-r/earth-civ5/104x64': { x: 63, y: 25 },
+      'hex-odd-r/earth-civ5/128x80': { x: 78, y: 32 },
+    },
+  ],
+  [
+    Spanish,
+    {
+      '80x50': { x: 32, y: 18 },
+      '104x65': { x: 42, y: 24 },
+      '128x80': { x: 52, y: 29 },
+      'hex-odd-r/earth/56x36': { x: 21, y: 13 },
+      'hex-odd-r/earth/66x42': { x: 28, y: 15 },
+      'hex-odd-r/earth/80x52': { x: 32, y: 19 },
+      'hex-odd-r/earth/104x64': { x: 42, y: 23 },
+      'hex-odd-r/earth/128x80': { x: 52, y: 29 },
+      'hex-odd-r/earth-civ5/56x36': { x: 24, y: 13 },
+      'hex-odd-r/earth-civ5/66x42': { x: 28, y: 17 },
+      'hex-odd-r/earth-civ5/80x52': { x: 35, y: 20 },
+      'hex-odd-r/earth-civ5/104x64': { x: 46, y: 22 },
+      'hex-odd-r/earth-civ5/128x80': { x: 56, y: 26 },
     },
   ],
 ];

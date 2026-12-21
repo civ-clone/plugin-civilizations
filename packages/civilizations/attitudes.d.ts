@@ -21,8 +21,9 @@ export type AttitudeTrait =
 /**
  * Each leader's attitudes, on the three axes Civilization and Civilization II both give their leaders: aggression
  *  (Friendly to Aggressive), development (Perfectionist to Expansionist) and militarism (Militaristic to Civilized).
- *  These leaders are in neither original game's lists, so they're drawn from how later Civilization games play them
- *  (civ-clone/web-renderer#466). Each rule set's personality rules act on them.
+ *  Most of these leaders are in neither original game's lists, so they're drawn from how later Civilization games play
+ *  them (civ-clone/web-renderer#466). Hannibal Barca, Brennus, Xerxes I and Isabella I have Civilization II's, from its
+ *  leaders' attack, expand and civilize, and Philip II has Isabella's. Each rule set's personality rules act on them.
  */
 export declare const attitudes: [
   typeof Leader,

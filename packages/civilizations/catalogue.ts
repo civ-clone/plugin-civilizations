@@ -1,6 +1,8 @@
 import {
   Australian,
   Brazilian,
+  Carthaginian,
+  Celtic,
   Chukchi,
   Ethiopian,
   Inca,
@@ -9,16 +11,21 @@ import {
   Khmer,
   Kongo,
   Malian,
+  Persian,
   Sioux,
+  Spanish,
   Viking,
 } from './Civilizations';
 import {
   AmulyatKhergyntov,
+  Brennus,
   GajahMada,
   Gitarja,
   HaileSelassie,
+  HannibalBarca,
   HaraldHardrada,
   HuaynaCapac,
+  IsabellaI,
   JayavarmanVII,
   JohnCurtin,
   MansaMusa,
@@ -28,18 +35,20 @@ import {
   OdaNobunaga,
   Pachacuti,
   PedroII,
+  PhilipII,
   RagnarLodbrok,
   SittingBull,
   SundiataKeita,
   SuryavarmanII,
   TokugawaIeyasu,
+  XerxesI,
 } from './Leaders';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import Leader from '@civ-clone/core-civilization/Leader';
 
 /**
  * Every civilization the add-on can bring, with its leaders, in the order they're registered: a random draw picks from
- *  the registry in that order, so changing it changes which civilizations a seeded game gets.
+ *  the registry in that order, so changing it changes which civilizations a seeded game gets. New ones go at the end.
  */
 export const catalogue: [typeof Civilization, (typeof Leader)[]][] = [
   [Sioux, [SittingBull]],
@@ -54,6 +63,10 @@ export const catalogue: [typeof Civilization, (typeof Leader)[]][] = [
   [Japanese, [OdaNobunaga, TokugawaIeyasu]],
   [Australian, [JohnCurtin]],
   [Chukchi, [AmulyatKhergyntov]],
+  [Carthaginian, [HannibalBarca]],
+  [Celtic, [Brennus]],
+  [Persian, [XerxesI]],
+  [Spanish, [IsabellaI, PhilipII]],
 ];
 
 export default catalogue;

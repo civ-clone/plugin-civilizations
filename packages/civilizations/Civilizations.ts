@@ -10,3 +10,7 @@ export { Indonesian } from '@civ-clone/base-civilization-indonesian/Indonesian';
 export { Japanese } from '@civ-clone/base-civilization-japanese/Japanese';
 export { Australian } from '@civ-clone/base-civilization-australian/Australian';
 export { Chukchi } from '@civ-clone/base-civilization-chukchi/Chukchi';
+export { Carthaginian } from '@civ-clone/base-civilization-carthaginian/Carthaginian';
+export { Celtic } from '@civ-clone/base-civilization-celtic/Celtic';
+export { Persian } from '@civ-clone/base-civilization-persian/Persian';
+export { Spanish } from '@civ-clone/base-civilization-spanish/Spanish';

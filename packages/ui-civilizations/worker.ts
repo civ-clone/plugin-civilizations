@@ -1,6 +1,8 @@
 import {
   Australian,
   Brazilian,
+  Carthaginian,
+  Celtic,
   Chukchi,
   Ethiopian,
   Inca,
@@ -9,7 +11,9 @@ import {
   Khmer,
   Kongo,
   Malian,
+  Persian,
   Sioux,
+  Spanish,
   Viking,
 } from '@civ-clone/civilizations/Civilizations';
 import { instance as attributeRegistryInstance } from '@civ-clone/core-civilization/AttributeRegistry';
@@ -20,7 +24,7 @@ import added from '@civ-clone/civilizations/added';
 
 /**
  * The tradition each civilization's buildings are built in, for the 3D map (`BuildingStyle`): as Civilization II draws
- *  those it has (Japanese, Viking, Sioux), the others by where they are.
+ *  those it has (Japanese, Viking, Sioux, Carthaginian, Celtic, Persian, Spanish), the others by where they are.
  */
 export const buildingStyles: readonly [typeof Civilization, BuildingStyle][] = [
   [Ethiopian, 'earthen'],
@@ -35,6 +39,10 @@ export const buildingStyles: readonly [typeof Civilization, BuildingStyle][] = [
   [Australian, 'timber'],
   [Chukchi, 'timber'],
   [Viking, 'timber'],
+  [Celtic, 'earthen'],
+  [Persian, 'earthen'],
+  [Carthaginian, 'stone'],
+  [Spanish, 'timber'],
 ];
 
 // The Civilizations add-on's worker part, after the game's worker rules: each civilization it brought gets its

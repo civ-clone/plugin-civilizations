@@ -269,6 +269,75 @@ describe('civilizations-civ1', (): void => {
     });
   });
 
+  it("measures as Civilization does: the longer axis plus half the shorter, the short way round, and hexes' steps", (): void => {
+    const square = {
+        topologyId: 'square',
+        generatorId: 'earth',
+        width: 80,
+        height: 50,
+      },
+      hex = {
+        topologyId: 'hex-odd-r',
+        generatorId: 'earth',
+        width: 80,
+        height: 52,
+      };
+
+    expect(distanceOn(square, { x: 10, y: 10 }, { x: 14, y: 11 })).to.equal(4);
+    expect(distanceOn(square, { x: 10, y: 10 }, { x: 13, y: 13 })).to.equal(4);
+    expect(distanceOn(square, { x: 1, y: 10 }, { x: 78, y: 10 })).to.equal(3);
+    expect(distanceOn(square, { x: 5, y: 1 }, { x: 5, y: 48 })).to.equal(3);
+    expect(distanceOn(hex, { x: 10, y: 10 }, { x: 13, y: 10 })).to.equal(3);
+    expect(distanceOn(hex, { x: 1, y: 10 }, { x: 78, y: 10 })).to.equal(3);
+    expect(tooClose).to.equal(4);
+  });
+
+  it('keeps known neighbours apart on each grid, and lets Huge hexes hold Carthage and Rome', (): void => {
+    const map = (topologyId: string, width: number, height: number) => ({
+      topologyId,
+      generatorId: 'earth',
+      width,
+      height,
+    });
+
+    expect(
+      civilizationAllowed(
+        Civilizations.Persian,
+        [Civilizations.Spanish],
+        map('square', 80, 50)
+      )
+    ).to.true;
+    expect(
+      civilizationAllowed(
+        Civilizations.Spanish,
+        [French],
+        map('square', 104, 65)
+      )
+    ).to.false;
+    expect(
+      civilizationAllowed(
+        Civilizations.Celtic,
+        [French],
+        map('hex-odd-r', 80, 52)
+      )
+    ).to.false;
+    expect(
+      civilizationAllowed(
+        Civilizations.Carthaginian,
+        [Roman],
+        map('hex-odd-r', 128, 80)
+      )
+    ).to.true;
+    // A square Earth size without a map of its own is played on the original's.
+    expect(
+      civilizationAllowed(
+        Civilizations.Carthaginian,
+        [Roman],
+        map('square', 100, 60)
+      )
+    ).to.false;
+  });
+
   it('keeps the Carthaginians off Normal Earth beside the Romans, and lets them both play on a random map', (): void => {
     const earth = {
         topologyId: 'square',

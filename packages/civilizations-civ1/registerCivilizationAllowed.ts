@@ -36,7 +36,9 @@ export const isEarthMap = (map: MapToPlay): boolean =>
 
 /**
  * `CivilizationType`'s own start on `map`, one of the Earth maps, from the start tiles registered for it there: `null`
- *  where it has none of its own (it starts by place, or anywhere).
+ *  where it has none of its own (it starts by place, or anywhere). On the square grid, a size the Earth has no map for
+ *  is played on the original 80 x 50 map, so its start there is the one, as `EarthStartTile#startTileForMapOrNull`
+ *  has it.
  */
 export const startOn = (
   CivilizationType: typeof Civilization,
@@ -57,7 +59,14 @@ export const startOn = (
           startTile.civilizationType() === CivilizationType
       );
 
-  return startTile?.startTiles()[key] ?? null;
+  if (startTile === undefined) {
+    return null;
+  }
+
+  return (
+    startTile.startTiles()[key] ??
+    (map.topologyId === 'square' ? startTile.startTile() : null)
+  );
 };
 
 /**
@@ -88,8 +97,10 @@ export const distanceOn = (
 
 /**
  * On Civilization's Earth maps, a civilization can't play beside one whose fixed start there is `tooClose` to its own,
- *  where at least one of the two is a civilization the add-on brought (`civilizations`): Civilization's own 14 keep
- *  the starts the game gives them. Random maps, and civilizations with no fixed start, are left alone.
+ *  where at least one of the two is a civilization the add-on brought (`civilizations`). It works both ways: one of
+ *  Civilization's own 14 can't play beside an added civilization already chosen too near, so whichever is chosen first
+ *  plays. Two of Civilization's own keep the starts the game gives them, however near. Random maps, and civilizations
+ *  with no fixed start, are left alone.
  */
 export const registerCivilizationAllowed: (
   ruleRegistry?: RuleRegistry,

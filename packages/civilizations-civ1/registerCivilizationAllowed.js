@@ -26,7 +26,9 @@ const isEarthMap = (map) => map.topologyId === 'square'
 exports.isEarthMap = isEarthMap;
 /**
  * `CivilizationType`'s own start on `map`, one of the Earth maps, from the start tiles registered for it there: `null`
- *  where it has none of its own (it starts by place, or anywhere).
+ *  where it has none of its own (it starts by place, or anywhere). On the square grid, a size the Earth has no map for
+ *  is played on the original 80 x 50 map, so its start there is the one, as `EarthStartTile#startTileForMapOrNull`
+ *  has it.
  */
 const startOn = (CivilizationType, map, earthStartTileRegistry = EarthStartTileRegistry_1.instance) => {
     var _a;
@@ -34,7 +36,10 @@ const startOn = (CivilizationType, map, earthStartTileRegistry = EarthStartTileR
         .registered()
         .find((startTile) => startTile instanceof EarthStartTile_1.default &&
         startTile.civilizationType() === CivilizationType);
-    return (_a = startTile === null || startTile === void 0 ? void 0 : startTile.startTiles()[key]) !== null && _a !== void 0 ? _a : null;
+    if (startTile === undefined) {
+        return null;
+    }
+    return ((_a = startTile.startTiles()[key]) !== null && _a !== void 0 ? _a : (map.topologyId === 'square' ? startTile.startTile() : null));
 };
 exports.startOn = startOn;
 /**
@@ -51,8 +56,10 @@ const distanceOn = (map, from, to) => {
 exports.distanceOn = distanceOn;
 /**
  * On Civilization's Earth maps, a civilization can't play beside one whose fixed start there is `tooClose` to its own,
- *  where at least one of the two is a civilization the add-on brought (`civilizations`): Civilization's own 14 keep
- *  the starts the game gives them. Random maps, and civilizations with no fixed start, are left alone.
+ *  where at least one of the two is a civilization the add-on brought (`civilizations`). It works both ways: one of
+ *  Civilization's own 14 can't play beside an added civilization already chosen too near, so whichever is chosen first
+ *  plays. Two of Civilization's own keep the starts the game gives them, however near. Random maps, and civilizations
+ *  with no fixed start, are left alone.
  */
 const registerCivilizationAllowed = (ruleRegistry = RuleRegistry_1.instance, earthStartTileRegistry = EarthStartTileRegistry_1.instance, civilizations = added_1.default) => ruleRegistry.register(new CivilizationAllowed_1.default(new Criterion_1.default((CivilizationType, chosen, map) => (0, exports.isEarthMap)(map)), new Effect_1.default((CivilizationType, chosen, map) => {
     const start = (0, exports.startOn)(CivilizationType, map, earthStartTileRegistry);

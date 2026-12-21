@@ -44,9 +44,11 @@ const register = (game = {
         .forEach(([CivilizationType, attributes, cityNames]) => {
         Object.entries(attributes).forEach(([name, value]) => game.attributes.register(new Attribute_1.default(CivilizationType, name, value)));
         // A name the game has already (one of Civilization's spare names, say) would name two cities.
+        //  The first name left is the capital.
         const taken = game.cityNames.entries().map((cityName) => cityName.name());
-        cityNames.forEach((name, index) => taken.includes(name) ||
-            game.cityNames.register(new CityName_1.default(name, CivilizationType, index === 0)));
+        cityNames
+            .filter((name) => !taken.includes(name))
+            .forEach((name, index) => game.cityNames.register(new CityName_1.default(name, CivilizationType, index === 0)));
     });
     attitudes_1.default
         .filter(([LeaderType]) => leaders.includes(LeaderType))

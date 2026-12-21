@@ -77,15 +77,16 @@ export const register = (
       );
 
       // A name the game has already (one of Civilization's spare names, say) would name two cities.
+      //  The first name left is the capital.
       const taken = game.cityNames.entries().map((cityName) => cityName.name());
 
-      cityNames.forEach(
-        (name, index) =>
-          taken.includes(name) ||
+      cityNames
+        .filter((name) => !taken.includes(name))
+        .forEach((name, index) =>
           game.cityNames.register(
             new CityName(name, CivilizationType, index === 0)
           )
-      );
+        );
     });
 
   attitudes

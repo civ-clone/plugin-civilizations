@@ -4,12 +4,50 @@ import {
   Chinese,
   Egyptian,
   English,
+  French,
+  German,
   Greek,
   Indian,
   Mongol,
   Roman,
   Russian,
+  Zulu,
 } from '@civ-clone/civ1-civilization/Civilizations';
+import Afghan from '@civ-clone/base-civilizations/Afghan/Afghan';
+import Argentine from '@civ-clone/base-civilizations/Argentine/Argentine';
+import Belgian from '@civ-clone/base-civilizations/Belgian/Belgian';
+import Bulgarian from '@civ-clone/base-civilizations/Bulgarian/Bulgarian';
+import Canadian from '@civ-clone/base-civilizations/Canadian/Canadian';
+import Colombian from '@civ-clone/base-civilizations/Colombian/Colombian';
+import Czech from '@civ-clone/base-civilizations/Czech/Czech';
+import Danish from '@civ-clone/base-civilizations/Danish/Danish';
+import Finnish from '@civ-clone/base-civilizations/Finnish/Finnish';
+import Hungarian from '@civ-clone/base-civilizations/Hungarian/Hungarian';
+import Irish from '@civ-clone/base-civilizations/Irish/Irish';
+import Kazakh from '@civ-clone/base-civilizations/Kazakh/Kazakh';
+import Latvian from '@civ-clone/base-civilizations/Latvian/Latvian';
+import Lithuanian from '@civ-clone/base-civilizations/Lithuanian/Lithuanian';
+import Malagasy from '@civ-clone/base-civilizations/Malagasy/Malagasy';
+import Malay from '@civ-clone/base-civilizations/Malay/Malay';
+import Maori from '@civ-clone/base-civilizations/Maori/Maori';
+import Moroccan from '@civ-clone/base-civilizations/Moroccan/Moroccan';
+import Nepalese from '@civ-clone/base-civilizations/Nepalese/Nepalese';
+import Panamanian from '@civ-clone/base-civilizations/Panamanian/Panamanian';
+import Polish from '@civ-clone/base-civilizations/Polish/Polish';
+import Portuguese from '@civ-clone/base-civilizations/Portuguese/Portuguese';
+import Romanian from '@civ-clone/base-civilizations/Romanian/Romanian';
+import Scottish from '@civ-clone/base-civilizations/Scottish/Scottish';
+import Serbian from '@civ-clone/base-civilizations/Serbian/Serbian';
+import Slovak from '@civ-clone/base-civilizations/Slovak/Slovak';
+import Somali from '@civ-clone/base-civilizations/Somali/Somali';
+import SouthAfrican from '@civ-clone/base-civilizations/SouthAfrican/SouthAfrican';
+import Sumerian from '@civ-clone/base-civilizations/Sumerian/Sumerian';
+import Tibetan from '@civ-clone/base-civilizations/Tibetan/Tibetan';
+import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
+import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
+import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
+import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
+
 import {
   AttributeRegistry,
   instance as attributeRegistryInstance,
@@ -59,6 +97,40 @@ export const borrowedThemes: Map<typeof Civilization, typeof Civilization> =
     [Celtic, English],
     [Persian, Babylonian],
     [Spanish, Roman],
+    [Serbian, Russian],
+    [Colombian, Aztec],
+    [Slovak, German],
+    [Belgian, French],
+    [Romanian, Russian],
+    [Argentine, Roman],
+    [Afghan, Mongol],
+    [Ukrainian, Russian],
+    [Tuvan, Mongol],
+    [Czech, German],
+    [Polish, German],
+    [SouthAfrican, English],
+    [Somali, Egyptian],
+    [Panamanian, Aztec],
+    [Latvian, Russian],
+    [Sumerian, Babylonian],
+    [Canadian, English],
+    [Maori, Zulu],
+    [Malagasy, Zulu],
+    [Malay, Indian],
+    [Timurid, Mongol],
+    [Lithuanian, German],
+    [Moroccan, Egyptian],
+    [Kazakh, Mongol],
+    [Hungarian, German],
+    [Bulgarian, Russian],
+    [Scottish, English],
+    [Yoruba, Zulu],
+    [Nepalese, Indian],
+    [Tibetan, Chinese],
+    [Portuguese, Roman],
+    [Danish, German],
+    [Irish, English],
+    [Finnish, Russian],
   ]);
 
 /** A national theme for each of `civilizations`, the add-on's that the game didn't have. */

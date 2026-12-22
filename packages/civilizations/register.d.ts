@@ -20,9 +20,20 @@ export declare const lacking: (
   civilizationRegistry?: CivilizationRegistry
 ) => (typeof Civilization)[];
 /**
+ * Whether `CivilizationType` may have the city name `name`: yes if no one has it, and yes if only Civilization's spare
+ *  names have it, or a civilization base-civilizations moves it from (`cityNameMoves`: Kyzyl, which the Russian list
+ *  has, is the Tuvans'), which then lose it, unless it is their capital. Otherwise it would name two cities, so no.
+ *  Names differing only in case are one name, as the registry treats them.
+ */
+export declare const claimCityName: (
+  cityNameRegistry: CityNameRegistry,
+  name: string,
+  CivilizationType: typeof Civilization
+) => boolean;
+/**
  * Each civilization the game's rules lack, its leaders and their attitudes, into `game`'s registries, in the
  *  catalogue's order, with the attributes and city names of those whose packages register none (`classOnly`), but
- *  for a city name the game has already. Returns the civilizations added, for the glue packages to give them what their rule set needs.
+ *  for a city name another civilization has (`claimCityName`). Returns the civilizations added, for the glue packages to give them what their rule set needs.
  */
 export declare const register: (game?: Registries) => (typeof Civilization)[];
 export default register;

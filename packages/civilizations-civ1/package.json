@@ -19,6 +19,7 @@
     ]
   },
   "peerDependencies": {
+    "@civ-clone/base-civilizations": "^0.1.0",
     "@civ-clone/civ1-civilization": "*",
     "@civ-clone/civ1-earth-generator": "*",
     "@civ-clone/civilizations": "^0.1.0",

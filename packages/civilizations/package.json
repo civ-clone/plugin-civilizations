@@ -1,7 +1,7 @@
 {
   "name": "@civ-clone/civilizations",
   "version": "0.1.0",
-  "description": "More civilizations for any civ-clone game, ticked in New Game's Rules section: the Australians, Brazilians, Carthaginians, Celts, Chukchi, Ethiopians, Incas, Indonesians, Japanese, Khmer, Kongolese, Malians, Persians, Sioux, Spanish and Vikings, with their leaders, each added where the game's own rules haven't got it.",
+  "description": "More civilizations for any civ-clone game, ticked in New Game's Rules section: 50 the game's own rules may lack, from the Afghans, Argentines and Australians to the Ukrainians, Vikings and Yoruba, with their leaders, each added where the game's own rules haven't got it.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/plugin-civilizations.git",
   "author": "dom111 <dom111@users.noreply.github.com>",
@@ -20,7 +20,9 @@
     ]
   },
   "peerDependencies": {
+    "@civ-clone/base-civilization-american": "^0.1.3",
     "@civ-clone/base-civilization-australian": "^0.1.1",
+    "@civ-clone/base-civilization-babylonian": "^0.1.2",
     "@civ-clone/base-civilization-brazilian": "^0.1.1",
     "@civ-clone/base-civilization-carthaginian": "^0.1.0",
     "@civ-clone/base-civilization-celtic": "^0.1.0",
@@ -33,9 +35,11 @@
     "@civ-clone/base-civilization-kongo": "^0.1.0",
     "@civ-clone/base-civilization-malian": "^0.1.0",
     "@civ-clone/base-civilization-persian": "^0.1.0",
+    "@civ-clone/base-civilization-russian": "^0.1.2",
     "@civ-clone/base-civilization-sioux": "^0.1.1",
     "@civ-clone/base-civilization-spanish": "^0.2.0",
     "@civ-clone/base-civilization-viking": "^0.1.1",
+    "@civ-clone/base-civilizations": "^0.1.0",
     "@civ-clone/base-leader-trait-aggression": "^0.1.1",
     "@civ-clone/base-leader-trait-development": "^0.1.1",
     "@civ-clone/base-leader-trait-militarism": "^0.1.1",

@@ -1,7 +1,11 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.earthStartTiles = void 0;
 const Civilizations_1 = require("@civ-clone/civilizations/Civilizations");
+const rosterEarthStartTiles_1 = __importDefault(require("./rosterEarthStartTiles"));
 // Each civilization's start on every Earth map, from civ1-earth-generator's `tools/earth-maps/world-civilizations.json`
 //  and, on the hexagonal grid, `world-civilizations-hex.json`. They were placed together with Civilization's own 14, at
 //  least 5 tiles from any other (4 hexes on Civilization V's Tiny Earth).
@@ -299,6 +303,7 @@ exports.earthStartTiles = [
             'hex-odd-r/earth-civ5/128x80': { x: 56, y: 26 },
         },
     ],
+    ...rosterEarthStartTiles_1.default,
 ];
 exports.default = exports.earthStartTiles;
 //# sourceMappingURL=EarthStartTiles.js.map

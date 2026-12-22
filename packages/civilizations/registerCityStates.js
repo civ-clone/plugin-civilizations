@@ -19,7 +19,7 @@ const registerCityStates_1 = require("@civ-clone/base-city-state/registerCitySta
  *  state is founded, which takes it.
  */
 const registerCityStates = (game) => {
-    (0, registerCityStates_1.registerCityStates)(game, { prefix: 'civilizations' });
+    (0, registerCityStates_1.registerCityStates)(game);
     const registry = game.extension(CityState_1.cityStateCivilizations), lacking = roster_1.cityStates.filter(([CivilizationType]) => !registry.includes(CivilizationType) &&
         !game.civilizations.includes(CivilizationType)), leaders = lacking.flatMap(([, leaders]) => leaders);
     registry.register(...lacking.map(([CivilizationType]) => CivilizationType));

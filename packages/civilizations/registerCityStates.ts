@@ -16,7 +16,7 @@ import { registerCityStates as registerRules } from '@civ-clone/base-city-state/
  *  state is founded, which takes it.
  */
 export const registerCityStates = (game: Game): (typeof Civilization)[] => {
-  registerRules(game, { prefix: 'civilizations' });
+  registerRules(game);
 
   const registry = game.extension(cityStateCivilizations),
     lacking = cityStates.filter(

@@ -500,11 +500,14 @@ describe('civilizations-civ1', (): void => {
     });
   });
 
-  it('names every leader for the page, in ui-civilizations', (): void => {
+  it('names every leader and city state for the page, in ui-civilizations', (): void => {
     const en = readFileSync(
         resolve(__dirname, '../../ui-civilizations/translations/en.ts'),
         'utf8'
-      ),
+      )
+        // The names, and not the add-on's own words after them.
+        .split("addResources('en', 'civilization'")[1]
+        .split('\n});')[0],
       missing = [
         ...leaders,
         ...cityStates.flatMap(([, leaders]) => leaders),
@@ -513,6 +516,11 @@ describe('civilizations-civ1', (): void => {
       );
 
     expect(missing.map((LeaderType) => LeaderType.name)).to.be.empty;
+    cityStateTypes.forEach(({ name }) =>
+      ['name', 'nation', 'plural'].forEach((key) =>
+        expect(en, `${name}.${key}`).to.include(`'${name}.${key}':`)
+      )
+    );
   });
 
   it("borrows a Civ1 civilization's national theme", (): void => {

@@ -325,12 +325,6 @@ i18next.addResources('en', 'civilization', {
   'Leader.CGEMannerheim.name': 'C. G. E. Mannerheim',
   'Leader.KJStahlberg.name': 'K. J. Ståhlberg',
   'Leader.UrhoKekkonen.name': 'Urho Kekkonen',
-});
-
-i18next.addResources('en', 'addon', {
-  'civilizations.name': 'More civilizations',
-  'civilizations.description':
-    'Play with, or against, the civilizations the rules don’t have, 50 of them: from the Afghans, Argentines and Australians to the Ukrainians, Vikings and Yoruba.',
   // City states.
   'Monegasque.name': 'Monégasque',
   'Monegasque.nation': 'Monaco',
@@ -378,4 +372,10 @@ i18next.addResources('en', 'addon', {
   'Leader.JohnXXIII.name': 'John XXIII',
   'Leader.JuliusII.name': 'Julius II',
   'Leader.PiusXI.name': 'Pius XI',
+});
+
+i18next.addResources('en', 'addon', {
+  'civilizations.name': 'More civilizations',
+  'civilizations.description':
+    'Play with, or against, the civilizations the rules don’t have, 50 of them: from the Afghans, Argentines and Australians to the Ukrainians, Vikings and Yoruba. Any game with them can have city states too: Monaco, Venice, Singapore and five more, or any civilization, each with a single city.',
 });

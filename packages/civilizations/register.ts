@@ -52,30 +52,38 @@ export const lacking = (
       (CivilizationType) => !civilizationRegistry.includes(CivilizationType)
     );
 
+// As core-civilization's CityNameRegistry compares names: "athens" is Athens, but "Göteborg" isn't "Goteborg".
+const collator = new Intl.Collator('en', { sensitivity: 'accent' });
+
+const sameName = (a: string, b: string): boolean =>
+  collator.compare(a, b) === 0;
+
 /**
  * Whether `CivilizationType` may have the city name `name`: yes if no one has it, and yes if only Civilization's spare
  *  names have it, or a civilization base-civilizations moves it from (`cityNameMoves`: Kyzyl, which the Russian list
- *  has, is the Tuvans'), which then lose it. Otherwise it would name two cities, so no.
+ *  has, is the Tuvans'), which then lose it, unless it is their capital. Otherwise it would name two cities, so no.
+ *  Names differing only in case are one name, as the registry treats them.
  */
 export const claimCityName = (
   cityNameRegistry: CityNameRegistry,
   name: string,
   CivilizationType: typeof Civilization
 ): boolean => {
-  const holders = cityNameRegistry.filter(
-    (cityName: CityName): boolean => cityName.name() === name
+  const holders = cityNameRegistry.filter((cityName: CityName): boolean =>
+    sameName(cityName.name(), name)
   );
 
   if (
     holders.some(
       (cityName: CityName): boolean =>
         cityName.civilization() !== null &&
-        !cityNameMoves.some(
-          ([moved, From, To]) =>
-            moved === name &&
-            From === cityName.civilization() &&
-            To === CivilizationType
-        )
+        (cityName.capital() ||
+          !cityNameMoves.some(
+            ([moved, From, To]) =>
+              sameName(moved, name) &&
+              From === cityName.civilization() &&
+              To === CivilizationType
+          ))
     )
   ) {
     return false;
@@ -134,7 +142,7 @@ export const register = (
       cityNames
         .filter(
           (name) =>
-            game.cityNames.filter((cityName) => cityName.name() === name)
+            game.cityNames.filter((cityName) => sameName(cityName.name(), name))
               .length === 0
         )
         .forEach((name) =>

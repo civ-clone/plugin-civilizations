@@ -37,7 +37,8 @@ import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile
 
 // The starts of base-civilizations' civilizations on every Earth map: each on the Grassland, Plains or River tile
 //  nearest its capital (else Forest, Hills or Tundra, where there's none within 10), off every other start's tile, with
-//  the others where they are. Many are too close to a neighbour's start to play beside it there, which
+//  the others where they are. Civilization V's Earth maps mark no rivers, so a start there by a desert river (Timbuktu,
+//  Ur, Kabul, Samarkand) is on Desert. Many are too close to a neighbour's start to play beside it there, which
 //  `registerCivilizationAllowed` sees to (civ-clone/web-renderer#2298).
 export const rosterEarthStartTiles: [typeof Civilization, StartTilesBySize][] =
   [

@@ -26,6 +26,8 @@ import {
 import { civilizationAllowed } from '@civ-clone/core-world-generator/Rules/CivilizationAllowed';
 import earthStartTiles from '../EarthStartTiles';
 import registerCiv1CityNames from '@civ-clone/civ1-civilization/registerCityNames';
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
 import { expect } from 'chai';
 import { instance as attributeRegistryInstance } from '@civ-clone/core-civilization/AttributeRegistry';
 import { instance as cityNameRegistryInstance } from '@civ-clone/core-civilization/CityNameRegistry';
@@ -397,43 +399,74 @@ describe('civilizations-civ1', (): void => {
     ]);
   });
 
-  it("gives each of base-civilizations' civilizations a start of its own on every Earth map, near its capital", (): void => {
-    const maps = [
-      ...earthMaps.map(({ width, height }) => ({
-        topologyId: 'square',
-        generatorId: 'earth',
-        width,
-        height,
-      })),
-      ...hexEarthMaps.map(({ generatorId, map: { width, height } }) => ({
-        topologyId: 'hex-odd-r',
-        generatorId,
-        width,
-        height,
-      })),
-    ];
+  [
+    ...earthMaps.map(({ width, height, startTiles }) => ({
+      map: { topologyId: 'square', generatorId: 'earth', width, height },
+      startTiles,
+    })),
+    ...hexEarthMaps.map(
+      ({ generatorId, map: { width, height }, startTiles }) => ({
+        map: { topologyId: 'hex-odd-r', generatorId, width, height },
+        startTiles,
+      })
+    ),
+  ].forEach(({ map, startTiles }) => {
+    const name = `${map.topologyId}/${map.generatorId}/${map.width}x${map.height}`;
 
-    maps.forEach((map) => {
-      const taken = new Set<string>();
+    it(`gives each of base-civilizations' civilizations a start of its own, off Civilization's, on ${name}`, (): void => {
+      const taken = new Set<string>([
+        ...startTiles.map(([, { x, y }]) => `${x},${y}`),
+        ...earthStartTiles
+          .filter(([CivilizationType]) => !rostered.includes(CivilizationType))
+          .map(([CivilizationType]) => {
+            const { x, y } = startOn(CivilizationType, map)!;
 
-      earthStartTiles.forEach(([CivilizationType]) => {
+            return `${x},${y}`;
+          }),
+      ]);
+
+      rostered.forEach((CivilizationType) => {
         const start = startOn(CivilizationType, map);
 
-        expect(start, `${CivilizationType.name} ${map.width}x${map.height}`).to
-          .not.be.null;
+        expect(start, CivilizationType.name).to.not.be.null;
 
         const key = `${start!.x},${start!.y}`;
 
-        if (rostered.includes(CivilizationType)) {
-          expect(
-            taken.has(key),
-            `${CivilizationType.name} ${map.width}x${map.height}`
-          ).to.be.false;
-        }
+        expect(taken.has(key), CivilizationType.name).to.be.false;
 
         taken.add(key);
       });
     });
+
+    it(`still seats a full game of 7, each far enough from the rest, on ${name}`, (): void => {
+      const starts = [
+          ...startTiles.map(([, coordinates]) => coordinates),
+          ...earthStartTiles.map(
+            ([CivilizationType]) => startOn(CivilizationType, map)!
+          ),
+        ],
+        seated: typeof starts = [];
+
+      starts.forEach((start) => {
+        if (seated.every((other) => distanceOn(map, start, other) > tooClose)) {
+          seated.push(start);
+        }
+      });
+
+      expect(seated.length).to.be.at.least(7);
+    });
+  });
+
+  it('names every leader for the page, in ui-civilizations', (): void => {
+    const en = readFileSync(
+        resolve(__dirname, '../../ui-civilizations/translations/en.ts'),
+        'utf8'
+      ),
+      missing = leaders.filter(
+        (LeaderType) => !en.includes(`'Leader.${LeaderType.name}.name':`)
+      );
+
+    expect(missing.map((LeaderType) => LeaderType.name)).to.be.empty;
   });
 
   it("borrows a Civ1 civilization's national theme", (): void => {

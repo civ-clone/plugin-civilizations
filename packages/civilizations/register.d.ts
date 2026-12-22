@@ -22,7 +22,8 @@ export declare const lacking: (
 /**
  * Whether `CivilizationType` may have the city name `name`: yes if no one has it, and yes if only Civilization's spare
  *  names have it, or a civilization base-civilizations moves it from (`cityNameMoves`: Kyzyl, which the Russian list
- *  has, is the Tuvans'), which then lose it. Otherwise it would name two cities, so no.
+ *  has, is the Tuvans'), which then lose it, unless it is their capital. Otherwise it would name two cities, so no.
+ *  Names differing only in case are one name, as the registry treats them.
  */
 export declare const claimCityName: (
   cityNameRegistry: CityNameRegistry,

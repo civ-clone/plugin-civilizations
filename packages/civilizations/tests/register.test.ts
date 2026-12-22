@@ -229,4 +229,30 @@ describe('register', (): void => {
       'Moscow',
     ]);
   });
+
+  it('treats names differing only in case as one, as the registry does', (): void => {
+    const cityNames = new CityNameRegistry();
+
+    cityNames.register(
+      new CityName('prague', null),
+      new CityName('kyzyl', Russian),
+      new CityName('MOSCOW', Russian)
+    );
+
+    expect(claimCityName(cityNames, 'Prague', Czech)).to.true;
+    expect(claimCityName(cityNames, 'Kyzyl', Tuvan)).to.true;
+    expect(claimCityName(cityNames, 'Moscow', Tuvan)).to.false;
+    expect(cityNames.entries().map((cityName) => cityName.name())).to.eql([
+      'MOSCOW',
+    ]);
+  });
+
+  it("never takes a civilization's capital, even a name moved from it", (): void => {
+    const cityNames = new CityNameRegistry();
+
+    cityNames.register(new CityName('Ur', Babylonian, true));
+
+    expect(claimCityName(cityNames, 'Ur', Sumerian)).to.false;
+    expect(cityNames.entries()).to.have.length(1);
+  });
 });

@@ -24,17 +24,22 @@ const lacking = (civilizationRegistry = CivilizationRegistry_1.instance) => cata
     .map(([CivilizationType]) => CivilizationType)
     .filter((CivilizationType) => !civilizationRegistry.includes(CivilizationType));
 exports.lacking = lacking;
+// As core-civilization's CityNameRegistry compares names: "athens" is Athens, but "Göteborg" isn't "Goteborg".
+const collator = new Intl.Collator('en', { sensitivity: 'accent' });
+const sameName = (a, b) => collator.compare(a, b) === 0;
 /**
  * Whether `CivilizationType` may have the city name `name`: yes if no one has it, and yes if only Civilization's spare
  *  names have it, or a civilization base-civilizations moves it from (`cityNameMoves`: Kyzyl, which the Russian list
- *  has, is the Tuvans'), which then lose it. Otherwise it would name two cities, so no.
+ *  has, is the Tuvans'), which then lose it, unless it is their capital. Otherwise it would name two cities, so no.
+ *  Names differing only in case are one name, as the registry treats them.
  */
 const claimCityName = (cityNameRegistry, name, CivilizationType) => {
-    const holders = cityNameRegistry.filter((cityName) => cityName.name() === name);
+    const holders = cityNameRegistry.filter((cityName) => sameName(cityName.name(), name));
     if (holders.some((cityName) => cityName.civilization() !== null &&
-        !roster_1.cityNameMoves.some(([moved, From, To]) => moved === name &&
-            From === cityName.civilization() &&
-            To === CivilizationType))) {
+        (cityName.capital() ||
+            !roster_1.cityNameMoves.some(([moved, From, To]) => sameName(moved, name) &&
+                From === cityName.civilization() &&
+                To === CivilizationType)))) {
         return false;
     }
     cityNameRegistry.unregister(...holders);
@@ -71,7 +76,7 @@ const register = (game = {
     roster_1.extraCityNames
         .filter(([CivilizationType]) => game.civilizations.includes(CivilizationType))
         .forEach(([CivilizationType, cityNames]) => cityNames
-        .filter((name) => game.cityNames.filter((cityName) => cityName.name() === name)
+        .filter((name) => game.cityNames.filter((cityName) => sameName(cityName.name(), name))
         .length === 0)
         .forEach((name) => game.cityNames.register(new CityName_1.default(name, CivilizationType))));
     [...attitudes_1.default, ...rosterAttitudes_1.default]

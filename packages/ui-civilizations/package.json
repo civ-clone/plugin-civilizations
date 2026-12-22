@@ -20,6 +20,7 @@
     }
   },
   "peerDependencies": {
+    "@civ-clone/base-civilizations": "^0.1.0",
     "@civ-clone/civilizations": "^0.1.0",
     "@civ-clone/core-civilization": "*",
     "@civ-clone/ui-worker-client": "*",

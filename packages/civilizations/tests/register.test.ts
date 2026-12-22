@@ -15,7 +15,15 @@ import LeaderRegistry from '@civ-clone/core-civilization/LeaderRegistry';
 import TraitRegistry from '@civ-clone/core-civilization/TraitRegistry';
 import catalogue from '../catalogue';
 import { expect } from 'chai';
-import register from '../register';
+import register, { claimCityName } from '../register';
+import Czech from '@civ-clone/base-civilizations/Czech/Czech';
+import Slovak from '@civ-clone/base-civilizations/Slovak/Slovak';
+import Sumerian from '@civ-clone/base-civilizations/Sumerian/Sumerian';
+import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
+import Babylonian from '@civ-clone/base-civilization-babylonian/Babylonian';
+import CityName from '@civ-clone/core-civilization/CityName';
+import Russian from '@civ-clone/base-civilization-russian/Russian';
+import { extraCityNames } from '@civ-clone/base-civilizations/roster';
 
 describe('register', (): void => {
   it("fills a game's own registries with every civilization, in the catalogue's order", (): void => {
@@ -64,8 +72,18 @@ describe('register', (): void => {
     expect(added).to.have.lengthOf(catalogue.length - own.length);
     expect(added).to.not.include.members(own);
     expect(game.civilizations.entries()).to.have.lengthOf(catalogue.length);
-    expect(game.attributes.entries()).to.be.empty;
-    expect(game.cityNames.entries()).to.be.empty;
+    expect(
+      game.attributes
+        .entries()
+        .filter((attribute) => own.includes(attribute.civilization()))
+    ).to.be.empty;
+    expect(
+      game.cityNames
+        .entries()
+        .filter((cityName) =>
+          own.includes(cityName.civilization() as typeof Carthaginian)
+        )
+    ).to.be.empty;
     expect(game.leaders.entries()).to.not.include.members([
       RagnarLodbrok,
       HaraldHardrada,
@@ -127,5 +145,88 @@ describe('register', (): void => {
         CivilizationType.name
       ).to.false;
     });
+  });
+
+  it("gives base-civilizations' civilizations Civilization's spare names they have, and names another moves to them", (): void => {
+    const game = {
+      attributes: new AttributeRegistry(),
+      cityNames: new CityNameRegistry(),
+      civilizations: new CivilizationRegistry(),
+      leaders: new LeaderRegistry(),
+      traits: new TraitRegistry(),
+    };
+
+    // As Civilization does: Prague among its spare names, Kyzyl the Russians', Ur and Babilim the Babylonians'.
+    game.civilizations.register(Babylonian, Russian);
+    game.cityNames.register(
+      new CityName('Prague', null),
+      new CityName('Kyzyl', Russian),
+      new CityName('Babilim', Babylonian, true),
+      new CityName('Ur', Babylonian),
+      new CityName('Bratislava', Russian)
+    );
+
+    register(game);
+
+    const holders = (name: string) =>
+      game.cityNames
+        .entries()
+        .filter((cityName) => cityName.name() === name)
+        .map((cityName) => [cityName.civilization(), cityName.capital()]);
+
+    expect(holders('Prague')).to.eql([[Czech, true]]);
+    expect(holders('Kyzyl')).to.eql([[Tuvan, true]]);
+    expect(holders('Ur')).to.eql([[Sumerian, true]]);
+    expect(holders('Babilim')).to.eql([[Babylonian, true]]);
+    // Not a name base-civilizations moves, so the Slovaks go without, and their next name is their capital.
+    expect(holders('Bratislava')).to.eql([[Russian, false]]);
+    expect(
+      game.cityNames
+        .entries()
+        .filter((cityName) => cityName.civilization() === Slovak)[0]
+        .capital()
+    ).to.true;
+    // Babylon's own extra names, as the game has the Babylonians.
+    expect(holders('Dur-Kurigalzu')).to.eql([[Babylonian, false]]);
+  });
+
+  it('gives no civilization extra names when the game lacks it', (): void => {
+    const game = {
+      attributes: new AttributeRegistry(),
+      cityNames: new CityNameRegistry(),
+      civilizations: new CivilizationRegistry(),
+      leaders: new LeaderRegistry(),
+      traits: new TraitRegistry(),
+    };
+
+    register(game);
+
+    extraCityNames.forEach(
+      ([CivilizationType]) =>
+        expect(
+          game.cityNames
+            .entries()
+            .filter((cityName) => cityName.civilization() === CivilizationType)
+        ).to.be.empty
+    );
+  });
+
+  it("claims a name no one has, or only spares and the civilization it's moved from", (): void => {
+    const cityNames = new CityNameRegistry();
+
+    cityNames.register(
+      new CityName('Prague', null),
+      new CityName('Kyzyl', Russian),
+      new CityName('Moscow', Russian)
+    );
+
+    expect(claimCityName(cityNames, 'Nowhere', Czech)).to.true;
+    expect(claimCityName(cityNames, 'Prague', Czech)).to.true;
+    expect(claimCityName(cityNames, 'Kyzyl', Czech)).to.false;
+    expect(claimCityName(cityNames, 'Kyzyl', Tuvan)).to.true;
+    expect(claimCityName(cityNames, 'Moscow', Tuvan)).to.false;
+    expect(cityNames.entries().map((cityName) => cityName.name())).to.eql([
+      'Moscow',
+    ]);
   });
 });

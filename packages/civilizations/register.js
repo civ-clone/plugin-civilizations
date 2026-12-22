@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.register = exports.lacking = void 0;
+exports.register = exports.claimCityName = exports.lacking = void 0;
 const AttributeRegistry_1 = require("@civ-clone/core-civilization/AttributeRegistry");
 const CityNameRegistry_1 = require("@civ-clone/core-civilization/CityNameRegistry");
 const CivilizationRegistry_1 = require("@civ-clone/core-civilization/CivilizationRegistry");
@@ -11,9 +11,11 @@ const LeaderRegistry_1 = require("@civ-clone/core-civilization/LeaderRegistry");
 const TraitRegistry_1 = require("@civ-clone/core-civilization/TraitRegistry");
 const Attribute_1 = __importDefault(require("@civ-clone/core-civilization/Attribute"));
 const CityName_1 = __importDefault(require("@civ-clone/core-civilization/CityName"));
+const roster_1 = require("@civ-clone/base-civilizations/roster");
 const attitudes_1 = __importDefault(require("./attitudes"));
 const catalogue_1 = __importDefault(require("./catalogue"));
 const classOnly_1 = __importDefault(require("./classOnly"));
+const rosterAttitudes_1 = __importDefault(require("./rosterAttitudes"));
 /**
  * The civilizations of the catalogue that `game` hasn't got: those its rule set registered are left to it, with their
  *  own leaders and attitudes.
@@ -23,9 +25,26 @@ const lacking = (civilizationRegistry = CivilizationRegistry_1.instance) => cata
     .filter((CivilizationType) => !civilizationRegistry.includes(CivilizationType));
 exports.lacking = lacking;
 /**
+ * Whether `CivilizationType` may have the city name `name`: yes if no one has it, and yes if only Civilization's spare
+ *  names have it, or a civilization base-civilizations moves it from (`cityNameMoves`: Kyzyl, which the Russian list
+ *  has, is the Tuvans'), which then lose it. Otherwise it would name two cities, so no.
+ */
+const claimCityName = (cityNameRegistry, name, CivilizationType) => {
+    const holders = cityNameRegistry.filter((cityName) => cityName.name() === name);
+    if (holders.some((cityName) => cityName.civilization() !== null &&
+        !roster_1.cityNameMoves.some(([moved, From, To]) => moved === name &&
+            From === cityName.civilization() &&
+            To === CivilizationType))) {
+        return false;
+    }
+    cityNameRegistry.unregister(...holders);
+    return true;
+};
+exports.claimCityName = claimCityName;
+/**
  * Each civilization the game's rules lack, its leaders and their attitudes, into `game`'s registries, in the
  *  catalogue's order, with the attributes and city names of those whose packages register none (`classOnly`), but
- *  for a city name the game has already. Returns the civilizations added, for the glue packages to give them what their rule set needs.
+ *  for a city name another civilization has (`claimCityName`). Returns the civilizations added, for the glue packages to give them what their rule set needs.
  */
 const register = (game = {
     attributes: AttributeRegistry_1.instance,
@@ -43,14 +62,19 @@ const register = (game = {
         .filter(([CivilizationType]) => added.includes(CivilizationType))
         .forEach(([CivilizationType, attributes, cityNames]) => {
         Object.entries(attributes).forEach(([name, value]) => game.attributes.register(new Attribute_1.default(CivilizationType, name, value)));
-        // A name the game has already (one of Civilization's spare names, say) would name two cities.
-        //  The first name left is the capital.
-        const taken = game.cityNames.entries().map((cityName) => cityName.name());
+        // The first name left is the capital.
         cityNames
-            .filter((name) => !taken.includes(name))
+            .filter((name) => (0, exports.claimCityName)(game.cityNames, name, CivilizationType))
             .forEach((name, index) => game.cityNames.register(new CityName_1.default(name, CivilizationType, index === 0)));
     });
-    attitudes_1.default
+    // More names for civilizations the game has from elsewhere (Babylon's own, now Sumer's have left it).
+    roster_1.extraCityNames
+        .filter(([CivilizationType]) => game.civilizations.includes(CivilizationType))
+        .forEach(([CivilizationType, cityNames]) => cityNames
+        .filter((name) => game.cityNames.filter((cityName) => cityName.name() === name)
+        .length === 0)
+        .forEach((name) => game.cityNames.register(new CityName_1.default(name, CivilizationType))));
+    [...attitudes_1.default, ...rosterAttitudes_1.default]
         .filter(([LeaderType]) => leaders.includes(LeaderType))
         .forEach(([LeaderType, ...traits]) => traits.forEach((TraitType) => game.traits.register(new TraitType(LeaderType))));
     return added;

@@ -17,6 +17,7 @@ import {
   Spanish,
 } from '@civ-clone/civilizations/Civilizations';
 import Civilization from '@civ-clone/core-civilization/Civilization';
+import rosterEarthStartTiles from './rosterEarthStartTiles';
 import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile';
 
 // Each civilization's start on every Earth map, from civ1-earth-generator's `tools/earth-maps/world-civilizations.json`
@@ -316,6 +317,7 @@ export const earthStartTiles: [typeof Civilization, StartTilesBySize][] = [
       'hex-odd-r/earth-civ5/128x80': { x: 56, y: 26 },
     },
   ],
+  ...rosterEarthStartTiles,
 ];
 
 export default earthStartTiles;

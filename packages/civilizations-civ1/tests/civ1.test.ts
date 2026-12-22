@@ -37,9 +37,15 @@ import { instance as traitRegistryInstance } from '@civ-clone/core-civilization/
 import '@civ-clone/civ1-civilization';
 import '@civ-clone/civ1-earth-generator/registerEarthStartTiles';
 import '@civ-clone/civilizations';
+import { civilizations as roster } from '@civ-clone/base-civilizations/roster';
+import catalogue from '@civ-clone/civilizations/catalogue';
 import '../index';
 
-const civilizations = Object.values(Civilizations) as (typeof Civilization)[],
+const rostered = roster.map(([CivilizationType]) => CivilizationType),
+  civilizations = [
+    ...(Object.values(Civilizations) as (typeof Civilization)[]),
+    ...rostered,
+  ],
   // Civilization II's, placed after the others, where they are (`EarthStartTiles`).
   fromCiv2: (typeof Civilization)[] = [
     Civilizations.Carthaginian,
@@ -47,10 +53,13 @@ const civilizations = Object.values(Civilizations) as (typeof Civilization)[],
     Civilizations.Persian,
     Civilizations.Spanish,
   ],
+  // The 12 placed with Civilization's own 14, at least 5 apart.
   spaced = earthStartTiles.filter(
-    ([CivilizationType]) => !fromCiv2.includes(CivilizationType)
+    ([CivilizationType]) =>
+      !fromCiv2.includes(CivilizationType) &&
+      !rostered.includes(CivilizationType)
   ),
-  leaders = Object.values(Leaders) as (typeof Leader)[],
+  leaders = catalogue.flatMap(([, leaders]) => leaders),
   axes = [
     [Friendly, NormalAggression, Aggressive],
     [Perfectionist, NormalDevelopment, Expansionist],
@@ -58,8 +67,8 @@ const civilizations = Object.values(Civilizations) as (typeof Civilization)[],
   ];
 
 describe('civilizations-civ1', (): void => {
-  it("registers the 16 civilizations after Civilization's own 14", (): void => {
-    expect(civilizations).to.have.lengthOf(16);
+  it("registers the 50 civilizations after Civilization's own 14", (): void => {
+    expect(civilizations).to.have.lengthOf(50);
 
     civilizations.forEach((CivilizationType) =>
       expect(
@@ -88,7 +97,9 @@ describe('civilizations-civ1', (): void => {
   });
 
   it("registers every leader, with one trait on each of Civ1's three axes", (): void => {
-    expect(leaders).to.have.lengthOf(25);
+    expect(leaders.length).to.be.at.least(100);
+    expect(Object.values(Leaders)).to.have.lengthOf(25);
+    expect(leaders).to.include.members(Object.values(Leaders));
 
     leaders.forEach((LeaderType) => {
       expect(
@@ -218,9 +229,7 @@ describe('civilizations-civ1', (): void => {
     it(`starts Civilization II's four off every other start, and its neighbours, on ${name}`, (): void => {
       const others = [
         ...startTiles.map(([, coordinates]) => coordinates),
-        ...earthStartTiles
-          .filter(([CivilizationType]) => !fromCiv2.includes(CivilizationType))
-          .map(([CivilizationType]) => startOn(CivilizationType, map)!),
+        ...spaced.map(([CivilizationType]) => startOn(CivilizationType, map)!),
       ];
 
       fromCiv2.forEach((CivilizationType, index) => {
@@ -357,8 +366,9 @@ describe('civilizations-civ1', (): void => {
       .true;
   });
 
-  // Civ1's spare names go to any civilization that has run out of its own, so one of these there could name two cities.
-  it("doesn't share a city name with Civ1's spare names", (): void => {
+  // Civ1's spare names go to any civilization that has run out of its own, so one of these there could name two cities:
+  //  these take theirs (Prague, Dublin, Utica…) out of the spares.
+  it("takes the city names it shares with Civ1's spare names out of the spares", (): void => {
     const spare = new CityNameRegistry();
 
     registerCiv1CityNames(spare);
@@ -369,11 +379,63 @@ describe('civilizations-civ1', (): void => {
         .filter((cityName) =>
           civilizations.includes(cityName.civilization() as typeof Civilization)
         )
+        .map((cityName) => cityName.name()),
+      left = cityNameRegistryInstance
+        .entries()
+        .filter((cityName) => cityName.civilization() === null)
         .map((cityName) => cityName.name());
 
     expect(names).to.not.be.empty;
-    expect(names.filter((name) => spareNames.includes(name))).to.eql([]);
+    expect(spareNames).to.include.members(['Prague', 'Utica']);
+    expect(names.filter((name) => left.includes(name))).to.eql([]);
+    expect(names).to.include.members([
+      'Prague',
+      'Dublin',
+      'Lisbon',
+      'Toronto',
+      'Utica',
+    ]);
   });
+
+  it("gives each of base-civilizations' civilizations a start of its own on every Earth map, near its capital", (): void => {
+    const maps = [
+      ...earthMaps.map(({ width, height }) => ({
+        topologyId: 'square',
+        generatorId: 'earth',
+        width,
+        height,
+      })),
+      ...hexEarthMaps.map(({ generatorId, map: { width, height } }) => ({
+        topologyId: 'hex-odd-r',
+        generatorId,
+        width,
+        height,
+      })),
+    ];
+
+    maps.forEach((map) => {
+      const taken = new Set<string>();
+
+      earthStartTiles.forEach(([CivilizationType]) => {
+        const start = startOn(CivilizationType, map);
+
+        expect(start, `${CivilizationType.name} ${map.width}x${map.height}`).to
+          .not.be.null;
+
+        const key = `${start!.x},${start!.y}`;
+
+        if (rostered.includes(CivilizationType)) {
+          expect(
+            taken.has(key),
+            `${CivilizationType.name} ${map.width}x${map.height}`
+          ).to.be.false;
+        }
+
+        taken.add(key);
+      });
+    });
+  });
+
   it("borrows a Civ1 civilization's national theme", (): void => {
     const themeOf = (CivilizationType: typeof Civilization) =>
       attributeRegistryInstance

@@ -39,7 +39,10 @@ import { instance as traitRegistryInstance } from '@civ-clone/core-civilization/
 import '@civ-clone/civ1-civilization';
 import '@civ-clone/civ1-earth-generator/registerEarthStartTiles';
 import '@civ-clone/civilizations';
-import { civilizations as roster } from '@civ-clone/base-civilizations/roster';
+import {
+  cityStates,
+  civilizations as roster,
+} from '@civ-clone/base-civilizations/roster';
 import catalogue from '@civ-clone/civilizations/catalogue';
 import '../index';
 
@@ -55,11 +58,13 @@ const rostered = roster.map(([CivilizationType]) => CivilizationType),
     Civilizations.Persian,
     Civilizations.Spanish,
   ],
+  cityStateTypes = cityStates.map(([CivilizationType]) => CivilizationType),
   // The 12 placed with Civilization's own 14, at least 5 apart.
   spaced = earthStartTiles.filter(
     ([CivilizationType]) =>
       !fromCiv2.includes(CivilizationType) &&
-      !rostered.includes(CivilizationType)
+      !rostered.includes(CivilizationType) &&
+      !cityStateTypes.includes(CivilizationType)
   ),
   leaders = catalogue.flatMap(([, leaders]) => leaders),
   axes = [
@@ -438,6 +443,44 @@ describe('civilizations-civ1', (): void => {
       });
     });
 
+    it(`gives each city state a start of its own, near no civilization it can play beside, on ${name}`, (): void => {
+      const taken = new Set<string>([
+        ...startTiles.map(([, { x, y }]) => `${x},${y}`),
+        ...earthStartTiles
+          .filter(
+            ([CivilizationType]) => !cityStateTypes.includes(CivilizationType)
+          )
+          .map(([CivilizationType]) => {
+            const { x, y } = startOn(CivilizationType, map)!;
+
+            return `${x},${y}`;
+          }),
+      ]);
+
+      cityStateTypes.forEach((CityStateType) => {
+        const start = startOn(CityStateType, map);
+
+        expect(start, CityStateType.name).to.not.be.null;
+
+        const key = `${start!.x},${start!.y}`;
+
+        expect(taken.has(key), CityStateType.name).to.be.false;
+
+        taken.add(key);
+        startTiles.forEach(([CivilizationType, other]) => {
+          const near = distanceOn(map, start!, other) <= tooClose;
+
+          // Whichever of the two is chosen first.
+          expect(
+            civilizationAllowed(CityStateType, [CivilizationType], map)
+          ).to.equal(!near);
+          expect(
+            civilizationAllowed(CivilizationType, [CityStateType], map)
+          ).to.equal(!near);
+        });
+      });
+    });
+
     it(`still seats a full game of 7, each far enough from the rest, on ${name}`, (): void => {
       const starts = [
           ...startTiles.map(([, coordinates]) => coordinates),
@@ -462,7 +505,10 @@ describe('civilizations-civ1', (): void => {
         resolve(__dirname, '../../ui-civilizations/translations/en.ts'),
         'utf8'
       ),
-      missing = leaders.filter(
+      missing = [
+        ...leaders,
+        ...cityStates.flatMap(([, leaders]) => leaders),
+      ].filter(
         (LeaderType) => !en.includes(`'Leader.${LeaderType.name}.name':`)
       );
 

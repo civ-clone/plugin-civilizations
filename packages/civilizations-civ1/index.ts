@@ -11,7 +11,7 @@ import {
   instance as attributeRegistryInstance,
 } from '@civ-clone/core-civilization/AttributeRegistry';
 import Civilization from '@civ-clone/core-civilization/Civilization';
-import added from '@civ-clone/civilizations/added';
+import added, { addedCityStates } from '@civ-clone/civilizations/added';
 import registerCivilizationAllowed from './registerCivilizationAllowed';
 import registerEarthStartTiles from './registerEarthStartTiles';
 import registerNationalThemes from './registerNationalThemes';
@@ -35,7 +35,7 @@ export const register = (
     earthStartTiles: earthStartTileRegistryInstance,
     rules: ruleRegistryInstance,
   },
-  civilizations: (typeof Civilization)[] = added
+  civilizations: (typeof Civilization)[] = [...added, ...addedCityStates]
 ): void => {
   registerNationalThemes(game.attributes, civilizations);
   registerEarthStartTiles(game.earthStartTiles, civilizations);

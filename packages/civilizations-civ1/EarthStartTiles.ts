@@ -17,6 +17,7 @@ import {
   Spanish,
 } from '@civ-clone/civilizations/Civilizations';
 import Civilization from '@civ-clone/core-civilization/Civilization';
+import cityStateEarthStartTiles from './cityStateEarthStartTiles';
 import rosterEarthStartTiles from './rosterEarthStartTiles';
 import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile';
 
@@ -318,6 +319,7 @@ export const earthStartTiles: [typeof Civilization, StartTilesBySize][] = [
     },
   ],
   ...rosterEarthStartTiles,
+  ...cityStateEarthStartTiles,
 ];
 
 export default earthStartTiles;

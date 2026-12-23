@@ -23,7 +23,10 @@ import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Babylonian from '@civ-clone/base-civilization-babylonian/Babylonian';
 import CityName from '@civ-clone/core-civilization/CityName';
 import Russian from '@civ-clone/base-civilization-russian/Russian';
-import { extraCityNames } from '@civ-clone/base-civilizations/roster';
+import {
+  cityStates,
+  extraCityNames,
+} from '@civ-clone/base-civilizations/roster';
 
 describe('register', (): void => {
   it("fills a game's own registries with every civilization, in the catalogue's order", (): void => {
@@ -254,5 +257,29 @@ describe('register', (): void => {
 
     expect(claimCityName(cityNames, 'Ur', Sumerian)).to.false;
     expect(cityNames.entries()).to.have.length(1);
+  });
+
+  // The City states add-on is loaded first, and a city state's city is its capital, so a civilization here with the same
+  //  name in its list would go without it.
+  it("has no city name that's a city state's", (): void => {
+    const game = {
+        attributes: new AttributeRegistry(),
+        cityNames: new CityNameRegistry(),
+        civilizations: new CivilizationRegistry(),
+        leaders: new LeaderRegistry(),
+        traits: new TraitRegistry(),
+      },
+      taken = cityStates.flatMap(([, , , names]) =>
+        names.map((name) => name.toLowerCase())
+      );
+
+    register(game);
+
+    expect(
+      [
+        ...game.cityNames.entries().map((cityName) => cityName.name()),
+        ...extraCityNames.flatMap(([, names]) => names),
+      ].filter((name) => taken.includes(name.toLowerCase()))
+    ).to.eql([]);
   });
 });

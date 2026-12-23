@@ -11,8 +11,8 @@ import {
   instance as attributeRegistryInstance,
 } from '@civ-clone/core-civilization/AttributeRegistry';
 import Civilization from '@civ-clone/core-civilization/Civilization';
-import added, { addedCityStates } from '@civ-clone/civilizations/added';
-import registerCivilizationAllowed from './registerCivilizationAllowed';
+import added from '@civ-clone/civilizations/added';
+import registerCivilizationAllowed from '@civ-clone/civ1-earth-generator/registerCivilizationAllowed';
 import registerEarthStartTiles from './registerEarthStartTiles';
 import registerNationalThemes from './registerNationalThemes';
 
@@ -35,11 +35,11 @@ export const register = (
     earthStartTiles: earthStartTileRegistryInstance,
     rules: ruleRegistryInstance,
   },
-  civilizations: (typeof Civilization)[] = [...added, ...addedCityStates]
+  civilizations: (typeof Civilization)[] = added
 ): void => {
   registerNationalThemes(game.attributes, civilizations);
   registerEarthStartTiles(game.earthStartTiles, civilizations);
-  registerCivilizationAllowed(game.rules, game.earthStartTiles, civilizations);
+  registerCivilizationAllowed(civilizations, game.rules, game.earthStartTiles);
 };
 
 // The plugin loader imports this for its side effects, after the add-on.

@@ -20,7 +20,7 @@ import { instance as attributeRegistryInstance } from '@civ-clone/core-civilizat
 import Attribute from '@civ-clone/core-civilization/Attribute';
 import type { BuildingStyle } from '@civ-clone/ui-worker-client/workerRules';
 import type Civilization from '@civ-clone/core-civilization/Civilization';
-import added from '@civ-clone/civilizations/added';
+import added, { addedCityStates } from '@civ-clone/civilizations/added';
 import Afghan from '@civ-clone/base-civilizations/Afghan/Afghan';
 import Argentine from '@civ-clone/base-civilizations/Argentine/Argentine';
 import Belgian from '@civ-clone/base-civilizations/Belgian/Belgian';
@@ -54,6 +54,14 @@ import Tibetan from '@civ-clone/base-civilizations/Tibetan/Tibetan';
 import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
+import Giblite from '@civ-clone/base-civilizations/Giblite/Giblite';
+import Hormuzi from '@civ-clone/base-civilizations/Hormuzi/Hormuzi';
+import Monegasque from '@civ-clone/base-civilizations/Monegasque/Monegasque';
+import Ragusan from '@civ-clone/base-civilizations/Ragusan/Ragusan';
+import Sidonian from '@civ-clone/base-civilizations/Sidonian/Sidonian';
+import Singaporean from '@civ-clone/base-civilizations/Singaporean/Singaporean';
+import Vatican from '@civ-clone/base-civilizations/Vatican/Vatican';
+import Venetian from '@civ-clone/base-civilizations/Venetian/Venetian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
 
 /**
@@ -111,13 +119,23 @@ export const buildingStyles: readonly [typeof Civilization, BuildingStyle][] = [
   [Danish, 'timber'],
   [Irish, 'stone'],
   [Finnish, 'timber'],
+  [Monegasque, 'stone'],
+  [Giblite, 'earthen'],
+  [Hormuzi, 'earthen'],
+  [Venetian, 'stone'],
+  [Singaporean, 'eastern'],
+  [Sidonian, 'earthen'],
+  [Ragusan, 'stone'],
+  [Vatican, 'stone'],
 ];
 
 // The Civilizations add-on's worker part, after the game's worker rules: each civilization it brought gets its
 //  `buildingStyle` attribute, which the 3D map reads with its other attributes. One the game's rules have is drawn as
 //  those rules say.
 buildingStyles
-  .filter(([CivilizationType]) => added.includes(CivilizationType))
+  .filter(([CivilizationType]) =>
+    [...added, ...addedCityStates].includes(CivilizationType)
+  )
   .forEach(([CivilizationType, style]) =>
     attributeRegistryInstance.register(
       new Attribute(CivilizationType, 'buildingStyle', style)

@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.earthStartTiles = void 0;
 const Civilizations_1 = require("@civ-clone/civilizations/Civilizations");
+const cityStateEarthStartTiles_1 = __importDefault(require("./cityStateEarthStartTiles"));
 const rosterEarthStartTiles_1 = __importDefault(require("./rosterEarthStartTiles"));
 // Each civilization's start on every Earth map, from civ1-earth-generator's `tools/earth-maps/world-civilizations.json`
 //  and, on the hexagonal grid, `world-civilizations-hex.json`. They were placed together with Civilization's own 14, at
@@ -304,6 +305,7 @@ exports.earthStartTiles = [
         },
     ],
     ...rosterEarthStartTiles_1.default,
+    ...cityStateEarthStartTiles_1.default,
 ];
 exports.default = exports.earthStartTiles;
 //# sourceMappingURL=EarthStartTiles.js.map

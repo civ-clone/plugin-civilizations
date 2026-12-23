@@ -40,7 +40,18 @@ left out (core-world-generator's `CivilizationAllowed`). On a random map every c
 The attitudes of Civilization II's four leaders are its own, from its leaders' attack, expand and civilize; Philip II
 has Isabella I's.
 
-They are registered in that order, after the rules' own: a random draw picks from the registry in order, so changing it
+## City states
+
+Eight nations of a single city can play as city states: Monaco, Byblos, Hormuz, Venice, Singapore, Sidon, Ragusa and
+Vatican City (base-civilizations' `cityStates`). They're in the game's list of city states
+([base-city-state](https://github.com/civ-clone/base-city-state)), not among its civilizations, so an ordinary player is
+never one. The add-on also gives the game the rules that hold a city state to one city, so whatever seats the players can
+make any other civilization one too (`makeCityState`). On an Earth map a city state starts at its real place, and keeps
+the same distance from other starts as any other civilization the add-on brings.
+
+## Order
+
+The civilizations are registered in that order, after the rules' own: a random draw picks from the registry in order, so changing it
 changes which civilizations a seeded game gets.
 
 ## Building and testing

@@ -11,5 +11,6 @@ import '@civ-clone/base-civilization-japanese';
 import '@civ-clone/base-civilization-australian';
 import '@civ-clone/base-civilization-chukchi';
 import register from './register';
-export { register };
+import registerCityStates from './registerCityStates';
+export { register, registerCityStates };
 export default register;

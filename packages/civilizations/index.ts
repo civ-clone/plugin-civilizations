@@ -11,12 +11,15 @@ import '@civ-clone/base-civilization-indonesian';
 import '@civ-clone/base-civilization-japanese';
 import '@civ-clone/base-civilization-australian';
 import '@civ-clone/base-civilization-chukchi';
-import added from './added';
+import added, { addedCityStates } from './added';
+import { defaultGame } from '@civ-clone/core-game/defaultGame';
 import register from './register';
+import registerCityStates from './registerCityStates';
 
 // The plugin loader imports this for its side effects, after the game's rule set: everything goes into the module
 //  registries, which are the default game's.
 added.push(...register());
+addedCityStates.push(...registerCityStates(defaultGame));
 
-export { register };
+export { register, registerCityStates };
 export default register;

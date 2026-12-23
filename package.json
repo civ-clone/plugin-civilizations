@@ -36,7 +36,7 @@
     "@civ-clone/base-leader-trait-development": "^0.1.2",
     "@civ-clone/base-leader-trait-militarism": "^0.1.2",
     "@civ-clone/civ1-civilization": "github:civ-clone/civ1-civilization#f6941450b840096ca4c6bd2fe09104014f061fb6",
-    "@civ-clone/civ1-earth-generator": "github:civ-clone/civ1-earth-generator#f5fcc09b8b5f5114fb24f98c00a1200c3ae91047",
+    "@civ-clone/civ1-earth-generator": "github:civ-clone/civ1-earth-generator#d1f170866274a2650cc7b35d57804679464e4173",
     "@civ-clone/civilizations": "link:./packages/civilizations",
     "@civ-clone/civilizations-civ1": "link:./packages/civilizations-civ1",
     "@civ-clone/core-city": "^0.1.29",

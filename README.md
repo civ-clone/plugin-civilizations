@@ -4,11 +4,11 @@ Every civilization civ-clone has, as a plugin any game can be played with (civ-c
 New Game's Rules section, it adds the civilizations the game's own rules don't have, with their leaders and what the
 rules need of them. A civilization the rules have already is left to them.
 
-| Package              | What it is                                                                                                                                                                                                                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `civilizations`      | The add-on (`civ-clone.addOn: { id: 'civilizations' }`): each civilization, its leaders and their attitudes (aggression, development and militarism, the traits Civilization and Civilization II both give their leaders).                                                                        |
-| `civilizations-civ1` | With Civilization's rules (`civ1-civilization`): a national theme for each, borrowed from one of Civilization's own until they have their own (civ-clone/web-renderer#801), a start tile on every Earth map, and the rule that keeps two whose starts there are too close off the same Earth map. |
-| `ui-civilizations`   | The renderer's part: the names, and the tradition each one's buildings are built in on the 3D map.                                                                                                                                                                                                |
+| Package              | What it is                                                                                                                                                                                                                                                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `civilizations`      | The add-on (`civ-clone.addOn: { id: 'civilizations' }`): each civilization, its leaders and their attitudes (aggression, development and militarism, the traits Civilization and Civilization II both give their leaders).                                                                                                                   |
+| `civilizations-civ1` | With Civilization's rules (`civ1-civilization`): a national theme for each, borrowed from one of Civilization's own until they have their own (civ-clone/web-renderer#801), a start tile on every Earth map, and `civ1-earth-generator`'s rule that keeps two whose starts there are too close off the same Earth map, registered for these. |
+| `ui-civilizations`   | The renderer's part: the names, and the tradition each one's buildings are built in on the 3D map.                                                                                                                                                                                                                                           |
 
 Today it has the twelve that came from `civ1-world-civilizations` (civ-clone/web-renderer#466), and Civilization II's four that Civilization hasn't got:
 
@@ -40,14 +40,8 @@ left out (core-world-generator's `CivilizationAllowed`). On a random map every c
 The attitudes of Civilization II's four leaders are its own, from its leaders' attack, expand and civilize; Philip II
 has Isabella I's.
 
-## City states
-
-Eight nations of a single city can play as city states: Monaco, Byblos, Hormuz, Venice, Singapore, Sidon, Ragusa and
-Vatican City (base-civilizations' `cityStates`). They're in the game's list of city states
-([base-city-state](https://github.com/civ-clone/base-city-state)), not among its civilizations, so an ordinary player is
-never one. The add-on also gives the game the rules that hold a city state to one city, so whatever seats the players can
-make any other civilization one too (`makeCityState`). On an Earth map a city state starts at its real place, and keeps
-the same distance from other starts as any other civilization the add-on brings.
+City states are an add-on of their own, [plugin-city-states](https://github.com/civ-clone/plugin-city-states). Neither needs
+the other, and with both ticked any of these civilizations can be a city state.
 
 ## Order
 

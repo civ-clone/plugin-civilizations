@@ -16,7 +16,11 @@ import { earthMaps } from '@civ-clone/civ1-earth-generator/EarthMaps';
 import HexOddRTopology from '@civ-clone/core-world/HexOddRTopology';
 import World from '@civ-clone/core-world/World';
 import { hexEarthMaps } from '@civ-clone/civ1-earth-generator/HexEarthMaps';
-import { distanceOn, startOn, tooClose } from '../registerCivilizationAllowed';
+import {
+  distanceOn,
+  startOn,
+  tooClose,
+} from '@civ-clone/civ1-earth-generator/registerCivilizationAllowed';
 import {
   Roman,
   Zulu,
@@ -39,10 +43,7 @@ import { instance as traitRegistryInstance } from '@civ-clone/core-civilization/
 import '@civ-clone/civ1-civilization';
 import '@civ-clone/civ1-earth-generator/registerEarthStartTiles';
 import '@civ-clone/civilizations';
-import {
-  cityStates,
-  civilizations as roster,
-} from '@civ-clone/base-civilizations/roster';
+import { civilizations as roster } from '@civ-clone/base-civilizations/roster';
 import catalogue from '@civ-clone/civilizations/catalogue';
 import '../index';
 
@@ -58,13 +59,11 @@ const rostered = roster.map(([CivilizationType]) => CivilizationType),
     Civilizations.Persian,
     Civilizations.Spanish,
   ],
-  cityStateTypes = cityStates.map(([CivilizationType]) => CivilizationType),
   // The 12 placed with Civilization's own 14, at least 5 apart.
   spaced = earthStartTiles.filter(
     ([CivilizationType]) =>
       !fromCiv2.includes(CivilizationType) &&
-      !rostered.includes(CivilizationType) &&
-      !cityStateTypes.includes(CivilizationType)
+      !rostered.includes(CivilizationType)
   ),
   leaders = catalogue.flatMap(([, leaders]) => leaders),
   axes = [
@@ -443,44 +442,6 @@ describe('civilizations-civ1', (): void => {
       });
     });
 
-    it(`gives each city state a start of its own, near no civilization it can play beside, on ${name}`, (): void => {
-      const taken = new Set<string>([
-        ...startTiles.map(([, { x, y }]) => `${x},${y}`),
-        ...earthStartTiles
-          .filter(
-            ([CivilizationType]) => !cityStateTypes.includes(CivilizationType)
-          )
-          .map(([CivilizationType]) => {
-            const { x, y } = startOn(CivilizationType, map)!;
-
-            return `${x},${y}`;
-          }),
-      ]);
-
-      cityStateTypes.forEach((CityStateType) => {
-        const start = startOn(CityStateType, map);
-
-        expect(start, CityStateType.name).to.not.be.null;
-
-        const key = `${start!.x},${start!.y}`;
-
-        expect(taken.has(key), CityStateType.name).to.be.false;
-
-        taken.add(key);
-        startTiles.forEach(([CivilizationType, other]) => {
-          const near = distanceOn(map, start!, other) <= tooClose;
-
-          // Whichever of the two is chosen first.
-          expect(
-            civilizationAllowed(CityStateType, [CivilizationType], map)
-          ).to.equal(!near);
-          expect(
-            civilizationAllowed(CivilizationType, [CityStateType], map)
-          ).to.equal(!near);
-        });
-      });
-    });
-
     it(`still seats a full game of 7, each far enough from the rest, on ${name}`, (): void => {
       const starts = [
           ...startTiles.map(([, coordinates]) => coordinates),
@@ -500,27 +461,16 @@ describe('civilizations-civ1', (): void => {
     });
   });
 
-  it('names every leader and city state for the page, in ui-civilizations', (): void => {
+  it('names every leader for the page, in ui-civilizations', (): void => {
     const en = readFileSync(
         resolve(__dirname, '../../ui-civilizations/translations/en.ts'),
         'utf8'
-      )
-        // The names, and not the add-on's own words after them.
-        .split("addResources('en', 'civilization'")[1]
-        .split('\n});')[0],
-      missing = [
-        ...leaders,
-        ...cityStates.flatMap(([, leaders]) => leaders),
-      ].filter(
+      ),
+      missing = leaders.filter(
         (LeaderType) => !en.includes(`'Leader.${LeaderType.name}.name':`)
       );
 
     expect(missing.map((LeaderType) => LeaderType.name)).to.be.empty;
-    cityStateTypes.forEach(({ name }) =>
-      ['name', 'nation', 'plural'].forEach((key) =>
-        expect(en, `${name}.${key}`).to.include(`'${name}.${key}':`)
-      )
-    );
   });
 
   it("borrows a Civ1 civilization's national theme", (): void => {

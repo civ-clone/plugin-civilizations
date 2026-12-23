@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/civilizations-civ1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "What Civilization's rules need of the civilizations the Civilizations add-on brings: a national theme each, borrowed from one of Civilization's own, and a start tile on every Earth map. Part of any game that has both, and of no other.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/plugin-civilizations.git",
@@ -21,11 +21,9 @@
   "peerDependencies": {
     "@civ-clone/base-civilizations": "^0.1.0",
     "@civ-clone/civ1-civilization": "*",
-    "@civ-clone/civ1-earth-generator": "*",
-    "@civ-clone/civilizations": "^0.2.0",
+    "@civ-clone/civ1-earth-generator": "^0.1.6",
+    "@civ-clone/civilizations": "^0.3.0",
     "@civ-clone/core-civilization": "^0.1.9",
-    "@civ-clone/core-rule": "^0.1.13",
-    "@civ-clone/core-world": "^0.1.25",
-    "@civ-clone/core-world-generator": "^0.1.12"
+    "@civ-clone/core-rule": "^0.1.13"
   }
 }

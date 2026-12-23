@@ -46,14 +46,6 @@ import Tibetan from '@civ-clone/base-civilizations/Tibetan/Tibetan';
 import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
-import Giblite from '@civ-clone/base-civilizations/Giblite/Giblite';
-import Hormuzi from '@civ-clone/base-civilizations/Hormuzi/Hormuzi';
-import Monegasque from '@civ-clone/base-civilizations/Monegasque/Monegasque';
-import Ragusan from '@civ-clone/base-civilizations/Ragusan/Ragusan';
-import Sidonian from '@civ-clone/base-civilizations/Sidonian/Sidonian';
-import Singaporean from '@civ-clone/base-civilizations/Singaporean/Singaporean';
-import Vatican from '@civ-clone/base-civilizations/Vatican/Vatican';
-import Venetian from '@civ-clone/base-civilizations/Venetian/Venetian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
 
 import {
@@ -139,14 +131,6 @@ export const borrowedThemes: Map<typeof Civilization, typeof Civilization> =
     [Danish, German],
     [Irish, English],
     [Finnish, Russian],
-    [Monegasque, French],
-    [Giblite, Babylonian],
-    [Hormuzi, Babylonian],
-    [Venetian, Roman],
-    [Singaporean, Chinese],
-    [Sidonian, Babylonian],
-    [Ragusan, Roman],
-    [Vatican, Roman],
   ]);
 
 /** A national theme for each of `civilizations`, the add-on's that the game didn't have. */

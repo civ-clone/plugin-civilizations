@@ -6,7 +6,4 @@ import Civilization from '@civ-clone/core-civilization/Civilization';
  */
 export const added: (typeof Civilization)[] = [];
 
-/** The city states it brought to the default game, which its glue packages need as well. */
-export const addedCityStates: (typeof Civilization)[] = [];
-
 export default added;

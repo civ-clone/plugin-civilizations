@@ -330,5 +330,5 @@ i18next.addResources('en', 'civilization', {
 i18next.addResources('en', 'addon', {
   'civilizations.name': 'More civilizations',
   'civilizations.description':
-    'Play with, or against, the civilizations the rules don’t have, 50 of them: from the Afghans, Argentines and Australians to the Ukrainians, Vikings and Yoruba.',
+    'Play with, or against, the civilizations the rules don’t have, more than 40 of them: from the Afghans, Argentines and Australians to the Timurids, Ukrainians and Yoruba.',
 });

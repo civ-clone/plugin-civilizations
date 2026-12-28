@@ -72,19 +72,18 @@ describe('civilizations-civ2', (): void => {
         width: map.width,
         height: map.height,
       },
-      starts = (): Map<typeof Civilization, { x: number; y: number }> =>
-        startsOn(map, earthStartPlaceRegistryInstance);
+      // Found once: each search goes over the whole map's places.
+      found = startsOn(map, earthStartPlaceRegistryInstance);
 
     it(`starts each of them on the ${name} Earth`, (): void =>
       expect(
         added
-          .filter((CivilizationType) => !starts().has(CivilizationType))
+          .filter((CivilizationType) => !found.has(CivilizationType))
           .map((CivilizationType) => CivilizationType.name)
       ).to.eql([]));
 
     it(`leaves room on the ${name} Earth for far more than a game has, none too close`, (): void => {
       const chosen: (typeof Civilization)[] = [],
-        found = starts(),
         topology = createTopology('staggered-iso', map.width, map.height);
 
       [...added, ...tribes].forEach((CivilizationType) => {
@@ -114,7 +113,7 @@ describe('civilizations-civ2', (): void => {
 
     it(`leaves the tribes' own starts on the ${name} Earth where they are`, (): void =>
       map.startTiles.forEach(([Tribe, { x, y }]) =>
-        expect(starts().get(Tribe), Tribe.name).to.eql({ x, y })
+        expect(found.get(Tribe), Tribe.name).to.eql({ x, y })
       ));
   });
 });

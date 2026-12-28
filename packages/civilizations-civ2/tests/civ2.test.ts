@@ -93,7 +93,7 @@ describe('civilizations-civ2', (): void => {
         }
       });
 
-      // 41, 56 and 60 or more of the 64, smallest Earth first.
+      // 43, 53 and 61 of the 64, smallest Earth first.
       expect(chosen.length).to.be.at.least(40);
       added
         .filter((CivilizationType) => chosen.includes(CivilizationType))

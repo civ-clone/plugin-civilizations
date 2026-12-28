@@ -8,7 +8,7 @@
     "prettier:check": "prettier --config .prettierrc --check 'packages/**/*.ts' README.md",
     "prettier:format": "prettier --config .prettierrc --write 'packages/**/*.ts' README.md",
     "pretest": "npm run ts:compile",
-    "test": "ts-mocha -p tsconfig.json 'packages/*/tests/*.test.ts'",
+    "test": "ts-mocha -p tsconfig.json 'packages/civilizations/tests/*.test.ts' && ts-mocha -p tsconfig.json 'packages/civilizations-civ1/tests/*.test.ts' && ts-mocha -p tsconfig.json 'packages/civilizations-civ2/tests/*.test.ts'",
     "ts:compile": "tsc --build tsconfig.build.json"
   },
   "devDependencies": {
@@ -37,8 +37,11 @@
     "@civ-clone/base-leader-trait-militarism": "^0.1.2",
     "@civ-clone/civ1-civilization": "github:civ-clone/civ1-civilization#f6941450b840096ca4c6bd2fe09104014f061fb6",
     "@civ-clone/civ1-earth-generator": "github:civ-clone/civ1-earth-generator#d1f170866274a2650cc7b35d57804679464e4173",
+    "@civ-clone/civ2-civilization": "github:civ-clone/civ2-civilization#a0ecfa33034a666c61ad740c711d303d1168e691",
+    "@civ-clone/civ2-earth-generator": "github:civ-clone/civ2-earth-generator#edcfeaa252af489ccfb13b66d619eb426dbe04ee",
     "@civ-clone/civilizations": "link:./packages/civilizations",
     "@civ-clone/civilizations-civ1": "link:./packages/civilizations-civ1",
+    "@civ-clone/civilizations-civ2": "link:./packages/civilizations-civ2",
     "@civ-clone/core-city": "^0.1.29",
     "@civ-clone/core-civilization": "^0.1.11",
     "@civ-clone/core-registry": "^0.1.6",

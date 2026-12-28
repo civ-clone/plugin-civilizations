@@ -8,6 +8,7 @@ rules need of them. A civilization the rules have already is left to them.
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `civilizations`      | The add-on (`civ-clone.addOn: { id: 'civilizations' }`): each civilization, its leaders and their attitudes (aggression, development and militarism, the traits Civilization and Civilization II both give their leaders).                                                                                                                   |
 | `civilizations-civ1` | With Civilization's rules (`civ1-civilization`): a national theme for each, borrowed from one of Civilization's own until they have their own (civ-clone/web-renderer#801), a start tile on every Earth map, and `civ1-earth-generator`'s rule that keeps two whose starts there are too close off the same Earth map, registered for these. |
+| `civilizations-civ2` | With Civilization II's rules (`civ2-civilization`): a place on its Earth for each it hasn't got, by the latitude and longitude of its capital, and `civ2-earth-generator`'s rule that keeps two whose starts there are too close off the same Earth, registered for these.                                                                   |
 | `ui-civilizations`   | The renderer's part: the names, and the tradition each one's buildings are built in on the 3D map.                                                                                                                                                                                                                                           |
 
 Today it has the twelve that came from `civ1-world-civilizations` (civ-clone/web-renderer#466), and Civilization II's four that Civilization hasn't got:
@@ -39,6 +40,8 @@ left out (core-world-generator's `CivilizationAllowed`). On a random map every c
 
 The attitudes of Civilization II's four leaders are its own, from its leaders' attack, expand and civilize; Philip II
 has Isabella I's.
+
+Civilization II has 21 civilizations of its own, so with its rules the add-on brings the other 43.
 
 City states are an add-on of their own, [plugin-city-states](https://github.com/civ-clone/plugin-city-states). Neither needs
 the other, and with both ticked any of these civilizations can be a city state.

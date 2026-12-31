@@ -163,6 +163,9 @@ describe('register', (): void => {
     game.civilizations.register(Babylonian, Russian);
     game.cityNames.register(
       new CityName('Prague', null),
+      // One the game has already, as a package registers its own, and one nobody has.
+      new CityName('babilim', null),
+      new CityName('Atlantis', null),
       new CityName('Kyzyl', Russian),
       new CityName('Babilim', Babylonian, true),
       new CityName('Ur', Babylonian),
@@ -181,6 +184,8 @@ describe('register', (): void => {
     expect(holders('Kyzyl')).to.eql([[Tuvan, true]]);
     expect(holders('Ur')).to.eql([[Sumerian, true]]);
     expect(holders('Babilim')).to.eql([[Babylonian, true]]);
+    expect(holders('babilim')).to.eql([]);
+    expect(holders('Atlantis')).to.eql([[null, false]]);
     // Not a name base-civilizations moves, so the Slovaks go without, and their next name is their capital.
     expect(holders('Bratislava')).to.eql([[Russian, false]]);
     expect(

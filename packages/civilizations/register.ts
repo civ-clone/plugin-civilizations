@@ -133,6 +133,20 @@ export const register = (
         );
     });
 
+  // A civilization whose package registers its own names has them for itself: the spares are for anybody (Civilization
+  //  III's have Canberra).
+  const ownNames = game.cityNames.filter(
+    (cityName) => cityName.civilization() !== null
+  );
+
+  game.cityNames.unregister(
+    ...game.cityNames.filter(
+      (spare) =>
+        spare.civilization() === null &&
+        ownNames.some((cityName) => sameName(cityName.name(), spare.name()))
+    )
+  );
+
   // More names for civilizations the game has from elsewhere (Babylon's own, now Sumer's have left it).
   extraCityNames
     .filter(([CivilizationType]) =>

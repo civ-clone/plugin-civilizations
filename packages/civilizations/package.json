@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/civilizations",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "More civilizations for any civ-clone game, ticked in New Game's Rules section: 50 the game's own rules may lack, from the Afghans, Argentines and Australians to the Ukrainians, Vikings and Yoruba, with their leaders, each added where the game's own rules haven't got it.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/plugin-civilizations.git",

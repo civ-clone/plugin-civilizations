@@ -38,6 +38,7 @@ const Timurid_1 = __importDefault(require("@civ-clone/base-civilizations/Timurid
 const Tuvan_1 = __importDefault(require("@civ-clone/base-civilizations/Tuvan/Tuvan"));
 const Ukrainian_1 = __importDefault(require("@civ-clone/base-civilizations/Ukrainian/Ukrainian"));
 const Yoruba_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Yoruba"));
+const HolyRoman_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/HolyRoman"));
 /**
  * What Civilization III's rules say of each of their own civilizations, for those they haven't got: the two things it's
  *  good at, the government its computer player likes to see others have and the one it can't abide in them, and its
@@ -134,6 +135,7 @@ exports.profiles = [
     [Danish_1.default, ['commercial', 'seafaring'], Governments_1.Monarchy, Governments_1.Fascism, 'european'],
     [Irish_1.default, ['religious', 'agricultural'], Governments_1.Republic, Governments_1.Fascism, 'european'],
     [Finnish_1.default, ['scientific', 'agricultural'], Governments_1.Democracy, Governments_1.Communism, 'european'],
+    [HolyRoman_1.default, ['militaristic', 'religious'], Governments_1.Monarchy, Governments_1.Republic, 'european'],
 ];
 exports.default = exports.profiles;
 //# sourceMappingURL=profiles.js.map

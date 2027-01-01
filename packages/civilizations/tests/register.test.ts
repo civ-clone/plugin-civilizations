@@ -14,6 +14,10 @@ import CivilizationRegistry from '@civ-clone/core-civilization/CivilizationRegis
 import LeaderRegistry from '@civ-clone/core-civilization/LeaderRegistry';
 import TraitRegistry from '@civ-clone/core-civilization/TraitRegistry';
 import catalogue from '../catalogue';
+import gameLeaders from '../gameLeaders';
+import CatherineTheGreat from '@civ-clone/base-civilization-russian/Leaders/CatherineTheGreat';
+import JosephStalin from '@civ-clone/base-civilization-russian/Leaders/JosephStalin';
+import PeterTheGreat from '@civ-clone/base-civilizations/ExtraLeaders/Russian/PeterTheGreat';
 import { expect } from 'chai';
 import register, { claimCityName } from '../register';
 import Czech from '@civ-clone/base-civilizations/Czech/Czech';
@@ -26,6 +30,7 @@ import Russian from '@civ-clone/base-civilization-russian/Russian';
 import {
   cityStates,
   extraCityNames,
+  extraLeaders,
 } from '@civ-clone/base-civilizations/roster';
 
 describe('register', (): void => {
@@ -48,7 +53,7 @@ describe('register', (): void => {
     expect(game.traits.entries()).to.have.lengthOf(game.leaders.length * 3);
   });
 
-  it("leaves the civilizations a game's rules have to those rules, with their leaders", (): void => {
+  it("leaves the civilizations a game's rules have to those rules, but for leaders they lack", (): void => {
     const game = {
       attributes: new AttributeRegistry(),
       cityNames: new CityNameRegistry(),
@@ -69,6 +74,7 @@ describe('register', (): void => {
     ];
 
     game.civilizations.register(...own);
+    game.leaders.register(RagnarLodbrok);
 
     const added = register(game);
 
@@ -87,13 +93,64 @@ describe('register', (): void => {
           own.includes(cityName.civilization() as typeof Carthaginian)
         )
     ).to.be.empty;
-    expect(game.leaders.entries()).to.not.include.members([
+    // The rules' own leader once and first, with the attitudes they give, which here is none.
+    expect(game.leaders.getByCivilization(Viking)).to.eql([
       RagnarLodbrok,
       HaraldHardrada,
     ]);
     expect(
       game.traits.entries().filter((trait) => trait.leader() === RagnarLodbrok)
     ).to.be.empty;
+    expect(
+      game.traits.entries().filter((trait) => trait.leader() === HaraldHardrada)
+    ).to.have.lengthOf(3);
+  });
+
+  it('gives civilizations only the rules have the leaders they lack, with attitudes', (): void => {
+    const game = {
+      attributes: new AttributeRegistry(),
+      cityNames: new CityNameRegistry(),
+      civilizations: new CivilizationRegistry(),
+      leaders: new LeaderRegistry(),
+      traits: new TraitRegistry(),
+    };
+
+    game.civilizations.register(...gameLeaders.map(([Type]) => Type));
+    game.leaders.register(CatherineTheGreat);
+
+    const added = register(game);
+
+    expect(added).to.not.include(Russian);
+    expect(game.leaders.getByCivilization(Russian)).to.eql([
+      CatherineTheGreat,
+      JosephStalin,
+      PeterTheGreat,
+    ]);
+    gameLeaders
+      .flatMap(([, leaders]) => leaders)
+      .forEach((LeaderType) => {
+        expect(
+          game.leaders.filter((Registered) => Registered === LeaderType),
+          LeaderType.name
+        ).to.have.lengthOf(1);
+        expect(
+          game.traits
+            .entries()
+            .filter((trait) => trait.leader() === LeaderType),
+          LeaderType.name
+        ).to.have.lengthOf(LeaderType === CatherineTheGreat ? 0 : 3);
+      });
+  });
+
+  it("has every one of base-civilizations' extra leaders, each once", (): void => {
+    const leaders = [...catalogue, ...gameLeaders].flatMap(
+      ([, leaders]) => leaders
+    );
+
+    expect(new Set(leaders).size).to.equal(leaders.length);
+    expect(leaders).to.include.members(
+      extraLeaders.flatMap(([, extra]) => extra)
+    );
   });
 
   it('gives every leader in the catalogue its attitudes', (): void => {

@@ -21,6 +21,7 @@ import {
 import Attribute from '@civ-clone/core-civilization/Attribute';
 import CityName from '@civ-clone/core-civilization/CityName';
 import Civilization from '@civ-clone/core-civilization/Civilization';
+import Leader from '@civ-clone/core-civilization/Leader';
 import {
   cityNameMoves,
   extraCityNames,
@@ -28,6 +29,7 @@ import {
 import attitudes from './attitudes';
 import catalogue from './catalogue';
 import classOnly from './classOnly';
+import gameLeaders, { gameLeaderAttitudes } from './gameLeaders';
 import rosterAttitudes from './rosterAttitudes';
 
 /** The registries `register` fills, named after `Game`'s slots, so a loader can pass its game. */
@@ -40,8 +42,7 @@ export interface Registries {
 }
 
 /**
- * The civilizations of the catalogue that `game` hasn't got: those its rule set registered are left to it, with their
- *  own leaders and attitudes.
+ * The civilizations of the catalogue that `game` hasn't got: those its rule set registered are left to it.
  */
 export const lacking = (
   civilizationRegistry: CivilizationRegistry = civilizationRegistryInstance
@@ -95,9 +96,24 @@ export const claimCityName = (
 };
 
 /**
- * Each civilization the game's rules lack, its leaders and their attitudes, into `game`'s registries, in the
- *  catalogue's order, with the attributes and city names of those whose packages register none (`classOnly`), but
- *  for a city name another civilization has (`claimCityName`). Returns the civilizations added, for the glue packages to give them what their rule set needs.
+ * The leaders `game` hasn't got, of the civilizations it has: every one of those the add-on brought, and for one the
+ *  rules have, any they lack (Peter the Great, beside Stalin), after the rules' own.
+ */
+export const lackingLeaders = (
+  game: Pick<Registries, 'civilizations' | 'leaders'>
+): (typeof Leader)[] =>
+  [...catalogue, ...gameLeaders]
+    .filter(([CivilizationType]) =>
+      game.civilizations.includes(CivilizationType)
+    )
+    .flatMap(([, leaders]) => leaders)
+    .filter((LeaderType) => !game.leaders.includes(LeaderType));
+
+/**
+ * Each civilization the game's rules lack, into `game`'s registries, in the catalogue's order, with the attributes and
+ *  city names of those whose packages register none (`classOnly`), but for a city name another civilization has
+ *  (`claimCityName`); and the leaders it lacks, of those and of the rules' own (`lackingLeaders`), with their attitudes.
+ *  Returns the civilizations added, for the glue packages to give them what their rule set needs.
  */
 export const register = (
   game: Registries = {
@@ -108,12 +124,12 @@ export const register = (
     traits: traitRegistryInstance,
   }
 ): (typeof Civilization)[] => {
-  const added = lacking(game.civilizations),
-    leaders = catalogue
-      .filter(([CivilizationType]) => added.includes(CivilizationType))
-      .flatMap(([, leaders]) => leaders);
+  const added = lacking(game.civilizations);
 
   game.civilizations.register(...added);
+
+  const leaders = lackingLeaders(game);
+
   game.leaders.register(...leaders);
 
   classOnly
@@ -164,7 +180,7 @@ export const register = (
         )
     );
 
-  [...attitudes, ...rosterAttitudes]
+  [...attitudes, ...rosterAttitudes, ...gameLeaderAttitudes]
     .filter(([LeaderType]) => leaders.includes(LeaderType))
     .forEach(([LeaderType, ...traits]) =>
       traits.forEach((TraitType) =>

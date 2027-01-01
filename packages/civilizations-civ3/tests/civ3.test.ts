@@ -27,10 +27,10 @@ const names = (types: { name: string }[]): string[] =>
   types.map(({ name }) => name).sort();
 
 describe('civilizations-civ3', (): void => {
-  it('adds the 41 civilizations Civilization III hasn’t got after its own 31, which it leaves alone', (): void => {
+  it('adds the 42 civilizations Civilization III hasn’t got after its own 31, which get the leaders they lack', (): void => {
     const all = civilizationRegistryInstance.entries();
 
-    expect(all).to.have.lengthOf(72);
+    expect(all).to.have.lengthOf(73);
     expect(names(all.slice(0, 31))).to.eql(
       names(civilizationTable.map(({ civilization }) => civilization))
     );
@@ -40,9 +40,21 @@ describe('civilizations-civ3', (): void => {
         civilizationEntry(entry.civilization) === entry,
         entry.civilization.name
       ).to.equal(true);
-      expect(
-        names(leaderRegistryInstance.getByCivilization(entry.civilization))
-      ).to.eql([entry.leader.name]);
+
+      const leaders = leaderRegistryInstance.getByCivilization(
+        entry.civilization
+      );
+
+      // The rules' own leader is first.
+      expect(leaders[0] === entry.leader, entry.civilization.name).to.equal(
+        true
+      );
+      leaders.forEach((leader) =>
+        expect(
+          traitRegistryInstance.getByLeader(leader),
+          leader.name
+        ).to.have.lengthOf(3)
+      );
     });
   });
 

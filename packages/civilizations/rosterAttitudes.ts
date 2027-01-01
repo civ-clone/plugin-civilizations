@@ -1,3 +1,4 @@
+import AbdAlMalik from '@civ-clone/base-civilizations/Arabian/Leaders/AbdAlMalik';
 import Abiodun from '@civ-clone/base-civilizations/Yoruba/Leaders/Abiodun';
 import AblaiKhan from '@civ-clone/base-civilizations/Kazakh/Leaders/AblaiKhan';
 import AdenAbdullahOsman from '@civ-clone/base-civilizations/Somali/Leaders/AdenAbdullahOsman';
@@ -11,8 +12,12 @@ import AmanullahKhan from '@civ-clone/base-civilizations/Afghan/Leaders/Amanulla
 import Andrianampoinimerina from '@civ-clone/base-civilizations/Malagasy/Leaders/Andrianampoinimerina';
 import Araweelo from '@civ-clone/base-civilizations/Somali/Leaders/Araweelo';
 import ArnulfoArias from '@civ-clone/base-civilizations/Panamanian/Leaders/ArnulfoArias';
+import ArwaAlSulayhi from '@civ-clone/base-civilizations/Arabian/Leaders/ArwaAlSulayhi';
+import Ashoka from '@civ-clone/base-civilizations/ExtraLeaders/Indian/Ashoka';
 import Asparuh from '@civ-clone/base-civilizations/Bulgarian/Leaders/Asparuh';
+import Augustus from '@civ-clone/base-civilizations/ExtraLeaders/Roman/Augustus';
 import BartolomeMitre from '@civ-clone/base-civilizations/Argentine/Leaders/BartolomeMitre';
+import BasilII from '@civ-clone/base-civilizations/Byzantine/Leaders/BasilII';
 import BelisarioPorras from '@civ-clone/base-civilizations/Panamanian/Leaders/BelisarioPorras';
 import BernardinoRivadavia from '@civ-clone/base-civilizations/Argentine/Leaders/BernardinoRivadavia';
 import BolesawITheBrave from '@civ-clone/base-civilizations/Polish/Leaders/BolesawITheBrave';
@@ -21,11 +26,15 @@ import BorisI from '@civ-clone/base-civilizations/Bulgarian/Leaders/BorisI';
 import Boudica from '@civ-clone/base-civilizations/ExtraLeaders/Celtic/Boudica';
 import BrianBoru from '@civ-clone/base-civilizations/Irish/Leaders/BrianBoru';
 import CGEMannerheim from '@civ-clone/base-civilizations/Finnish/Leaders/CGEMannerheim';
+import Canasatego from '@civ-clone/base-civilizations/Iroquois/Leaders/Canasatego';
 import CarolI from '@civ-clone/base-civilizations/Romanian/Leaders/CarolI';
 import Cartimandua from '@civ-clone/base-civilizations/ExtraLeaders/Celtic/Cartimandua';
 import CasimirIIITheGreat from '@civ-clone/base-civilizations/Polish/Leaders/CasimirIIITheGreat';
+import Charlemagne from '@civ-clone/base-civilizations/HolyRoman/Leaders/Charlemagne';
+import CharlesDeGaulle from '@civ-clone/base-civilizations/ExtraLeaders/French/CharlesDeGaulle';
 import CharlesIV from '@civ-clone/base-civilizations/Czech/Leaders/CharlesIV';
 import ChristianIV from '@civ-clone/base-civilizations/Danish/Leaders/ChristianIV';
+import Cleopatra from '@civ-clone/base-civilizations/ExtraLeaders/Egyptian/Cleopatra';
 import CyrusTheGreat from '@civ-clone/base-civilizations/ExtraLeaders/Persian/CyrusTheGreat';
 import DariusI from '@civ-clone/base-civilizations/ExtraLeaders/Persian/DariusI';
 import DavidI from '@civ-clone/base-civilizations/Scottish/Leaders/DavidI';
@@ -38,12 +47,20 @@ import EamonDeValera from '@civ-clone/base-civilizations/Irish/Leaders/EamonDeVa
 import EdmundBarton from '@civ-clone/base-civilizations/ExtraLeaders/Australian/EdmundBarton';
 import FifthDalaiLama from '@civ-clone/base-civilizations/Tibetan/Leaders/FifthDalaiLama';
 import FranciscoDePaulaSantander from '@civ-clone/base-civilizations/Colombian/Leaders/FranciscoDePaulaSantander';
+import FranklinDRoosevelt from '@civ-clone/base-civilizations/ExtraLeaders/American/FranklinDRoosevelt';
+import FrederickBarbarossa from '@civ-clone/base-civilizations/HolyRoman/Leaders/FrederickBarbarossa';
 import Gediminas from '@civ-clone/base-civilizations/Lithuanian/Leaders/Gediminas';
 import GetulioVargas from '@civ-clone/base-civilizations/ExtraLeaders/Brazilian/GetulioVargas';
 import Gilgamesh from '@civ-clone/base-civilizations/Sumerian/Leaders/Gilgamesh';
 import GrainneNiMhaille from '@civ-clone/base-civilizations/Irish/Leaders/GrainneNiMhaille';
 import Gudea from '@civ-clone/base-civilizations/Sumerian/Leaders/Gudea';
+import HarunAlRashid from '@civ-clone/base-civilizations/Arabian/Leaders/HarunAlRashid';
+import Hatshepsut from '@civ-clone/base-civilizations/ExtraLeaders/Egyptian/Hatshepsut';
+import HattusiliI from '@civ-clone/base-civilizations/Hittite/Leaders/HattusiliI';
+import HenryTheNavigator from '@civ-clone/base-civilizations/ExtraLeaders/Portuguese/HenryTheNavigator';
+import Hiawatha from '@civ-clone/base-civilizations/Iroquois/Leaders/Hiawatha';
 import HusaynBayqara from '@civ-clone/base-civilizations/Timurid/Leaders/HusaynBayqara';
+import IreneOfAthens from '@civ-clone/base-civilizations/Byzantine/Leaders/IreneOfAthens';
 import IsabelPrincessImperial from '@civ-clone/base-civilizations/ExtraLeaders/Brazilian/IsabelPrincessImperial';
 import IsabellaClaraEugenia from '@civ-clone/base-civilizations/Belgian/Leaders/IsabellaClaraEugenia';
 import IvanAsenII from '@civ-clone/base-civilizations/Bulgarian/Leaders/IvanAsenII';
@@ -54,9 +71,13 @@ import JanSmuts from '@civ-clone/base-civilizations/SouthAfrican/Leaders/JanSmut
 import JanibekKhan from '@civ-clone/base-civilizations/Kazakh/Leaders/JanibekKhan';
 import JanisCakste from '@civ-clone/base-civilizations/Latvian/Leaders/JanisCakste';
 import JayasthitiMalla from '@civ-clone/base-civilizations/Nepalese/Leaders/JayasthitiMalla';
+import Jigonhsasee from '@civ-clone/base-civilizations/Iroquois/Leaders/Jigonhsasee';
+import JoanOfArc from '@civ-clone/base-civilizations/ExtraLeaders/French/JoanOfArc';
+import JoaoII from '@civ-clone/base-civilizations/Portuguese/Leaders/JoaoII';
 import JohnAMacdonald from '@civ-clone/base-civilizations/Canadian/Leaders/JohnAMacdonald';
 import JuanPeron from '@civ-clone/base-civilizations/Argentine/Leaders/JuanPeron';
 import JungBahadurRana from '@civ-clone/base-civilizations/Nepalese/Leaders/JungBahadurRana';
+import JustinianI from '@civ-clone/base-civilizations/Byzantine/Leaders/JustinianI';
 import KJStahlberg from '@civ-clone/base-civilizations/Finnish/Leaders/KJStahlberg';
 import Kaloyan from '@civ-clone/base-civilizations/Bulgarian/Leaders/Kaloyan';
 import KarlisUlmanis from '@civ-clone/base-civilizations/Latvian/Leaders/KarlisUlmanis';
@@ -64,13 +85,18 @@ import KasymKhan from '@civ-clone/base-civilizations/Kazakh/Leaders/KasymKhan';
 import KennethMacAlpin from '@civ-clone/base-civilizations/Scottish/Leaders/KennethMacAlpin';
 import KereiKhan from '@civ-clone/base-civilizations/Kazakh/Leaders/KereiKhan';
 import KhertekAnchimaaToka from '@civ-clone/base-civilizations/Tuvan/Leaders/KhertekAnchimaaToka';
+import KinichJanaabPakal from '@civ-clone/base-civilizations/Mayan/Leaders/KinichJanaabPakal';
+import KosemSultan from '@civ-clone/base-civilizations/Ottoman/Leaders/KosemSultan';
 import Kubaba from '@civ-clone/base-civilizations/Sumerian/Leaders/Kubaba';
+import KublaiKhan from '@civ-clone/base-civilizations/ExtraLeaders/Mongol/KublaiKhan';
+import LadySixSky from '@civ-clone/base-civilizations/Mayan/Leaders/LadySixSky';
 import LajosKossuth from '@civ-clone/base-civilizations/Hungarian/Leaders/LajosKossuth';
 import LalitTripuraSundari from '@civ-clone/base-civilizations/Nepalese/Leaders/LalitTripuraSundari';
 import LeopoldI from '@civ-clone/base-civilizations/Belgian/Leaders/LeopoldI';
 import LesterBPearson from '@civ-clone/base-civilizations/Canadian/Leaders/LesterBPearson';
 import Libuse from '@civ-clone/base-civilizations/Czech/Leaders/Libuse';
 import LouisBotha from '@civ-clone/base-civilizations/SouthAfrican/Leaders/LouisBotha';
+import LouisXIV from '@civ-clone/base-civilizations/ExtraLeaders/French/LouisXIV';
 import MahmudShah from '@civ-clone/base-civilizations/Malay/Leaders/MahmudShah';
 import MansurShah from '@civ-clone/base-civilizations/Malay/Leaders/MansurShah';
 import ManuelAmadorGuerrero from '@civ-clone/base-civilizations/Panamanian/Leaders/ManuelAmadorGuerrero';
@@ -83,6 +109,8 @@ import MaryOfHungary from '@civ-clone/base-civilizations/Hungarian/Leaders/MaryO
 import MaryQueenOfScots from '@civ-clone/base-civilizations/Scottish/Leaders/MaryQueenOfScots';
 import MatthiasCorvinus from '@civ-clone/base-civilizations/Hungarian/Leaders/MatthiasCorvinus';
 import MatusCakTrenciansky from '@civ-clone/base-civilizations/Slovak/Leaders/MatusCakTrenciansky';
+import MauriceOfNassau from '@civ-clone/base-civilizations/Dutch/Leaders/MauriceOfNassau';
+import MehmedII from '@civ-clone/base-civilizations/Ottoman/Leaders/MehmedII';
 import MichaelCollins from '@civ-clone/base-civilizations/Irish/Leaders/MichaelCollins';
 import MichaelTheBrave from '@civ-clone/base-civilizations/Romanian/Leaders/MichaelTheBrave';
 import Mindaugas from '@civ-clone/base-civilizations/Lithuanian/Leaders/Mindaugas';
@@ -90,17 +118,24 @@ import MohammedAbdullahHassan from '@civ-clone/base-civilizations/Somali/Leaders
 import MohammedV from '@civ-clone/base-civilizations/Moroccan/Leaders/MohammedV';
 import MongushBuyanBadyrgy from '@civ-clone/base-civilizations/Tuvan/Leaders/MongushBuyanBadyrgy';
 import MoulayIsmail from '@civ-clone/base-civilizations/Moroccan/Leaders/MoulayIsmail';
+import MursiliI from '@civ-clone/base-civilizations/Hittite/Leaders/MursiliI';
 import NelsonMandela from '@civ-clone/base-civilizations/SouthAfrican/Leaders/NelsonMandela';
 import Oduduwa from '@civ-clone/base-civilizations/Yoruba/Leaders/Oduduwa';
 import OlgaOfKyiv from '@civ-clone/base-civilizations/Ukrainian/Leaders/OlgaOfKyiv';
 import Oranmiyan from '@civ-clone/base-civilizations/Yoruba/Leaders/Oranmiyan';
 import Orompoto from '@civ-clone/base-civilizations/Yoruba/Leaders/Orompoto';
+import OsmanI from '@civ-clone/base-civilizations/Ottoman/Leaders/OsmanI';
+import OttoTheGreat from '@civ-clone/base-civilizations/HolyRoman/Leaders/OttoTheGreat';
 import OttokarII from '@civ-clone/base-civilizations/Czech/Leaders/OttokarII';
 import Parameswara from '@civ-clone/base-civilizations/Malay/Leaders/Parameswara';
+import Pericles from '@civ-clone/base-civilizations/ExtraLeaders/Greek/Pericles';
+import PeterTheGreat from '@civ-clone/base-civilizations/ExtraLeaders/Russian/PeterTheGreat';
 import PotatauTeWherowhero from '@civ-clone/base-civilizations/Maori/Leaders/PotatauTeWherowhero';
 import Pribina from '@civ-clone/base-civilizations/Slovak/Leaders/Pribina';
 import PrincessMilica from '@civ-clone/base-civilizations/Serbian/Leaders/PrincessMilica';
 import PrithviNarayanShah from '@civ-clone/base-civilizations/Nepalese/Leaders/PrithviNarayanShah';
+import Puduhepa from '@civ-clone/base-civilizations/Hittite/Leaders/Puduhepa';
+import QinShiHuang from '@civ-clone/base-civilizations/ExtraLeaders/Chinese/QinShiHuang';
 import RadamaI from '@civ-clone/base-civilizations/Malagasy/Leaders/RadamaI';
 import RafaelNunez from '@civ-clone/base-civilizations/Colombian/Leaders/RafaelNunez';
 import RajendraLaxmi from '@civ-clone/base-civilizations/Nepalese/Leaders/RajendraLaxmi';
@@ -111,21 +146,30 @@ import RatuHijau from '@civ-clone/base-civilizations/Malay/Leaders/RatuHijau';
 import RedCloud from '@civ-clone/base-civilizations/ExtraLeaders/Sioux/RedCloud';
 import RobertMenzies from '@civ-clone/base-civilizations/ExtraLeaders/Australian/RobertMenzies';
 import RobertTheBruce from '@civ-clone/base-civilizations/Scottish/Leaders/RobertTheBruce';
+import Saladin from '@civ-clone/base-civilizations/Arabian/Leaders/Saladin';
 import SayyidaAlHurra from '@civ-clone/base-civilizations/Moroccan/Leaders/SayyidaAlHurra';
+import SejongTheGreat from '@civ-clone/base-civilizations/Korean/Leaders/SejongTheGreat';
+import Seondeok from '@civ-clone/base-civilizations/Korean/Leaders/Seondeok';
 import ShahRukh from '@civ-clone/base-civilizations/Timurid/Leaders/ShahRukh';
 import Shulgi from '@civ-clone/base-civilizations/Sumerian/Leaders/Shulgi';
 import SimeonITheGreat from '@civ-clone/base-civilizations/Bulgarian/Leaders/SimeonITheGreat';
 import SimonBolivar from '@civ-clone/base-civilizations/Colombian/Leaders/SimonBolivar';
+import SmokeJaguar from '@civ-clone/base-civilizations/Mayan/Leaders/SmokeJaguar';
 import SongtsenGampo from '@civ-clone/base-civilizations/Tibetan/Leaders/SongtsenGampo';
 import SpottedTail from '@civ-clone/base-civilizations/ExtraLeaders/Sioux/SpottedTail';
 import StefanDusan from '@civ-clone/base-civilizations/Serbian/Leaders/StefanDusan';
 import StefanNemanja from '@civ-clone/base-civilizations/Serbian/Leaders/StefanNemanja';
 import StephenI from '@civ-clone/base-civilizations/Hungarian/Leaders/StephenI';
 import StephenTheGreat from '@civ-clone/base-civilizations/Romanian/Leaders/StephenTheGreat';
+import SuleimanTheMagnificent from '@civ-clone/base-civilizations/Ottoman/Leaders/SuleimanTheMagnificent';
+import SuppiluliumaI from '@civ-clone/base-civilizations/Hittite/Leaders/SuppiluliumaI';
 import SvatoplukI from '@civ-clone/base-civilizations/Slovak/Leaders/SvatoplukI';
+import TaejoWangGeon from '@civ-clone/base-civilizations/Korean/Leaders/TaejoWangGeon';
 import TaukeKhan from '@civ-clone/base-civilizations/Kazakh/Leaders/TaukeKhan';
 import Tawhiao from '@civ-clone/base-civilizations/Maori/Leaders/Tawhiao';
 import TeAtairangikaahu from '@civ-clone/base-civilizations/Maori/Leaders/TeAtairangikaahu';
+import Theodora from '@civ-clone/base-civilizations/Byzantine/Leaders/Theodora';
+import Theophanu from '@civ-clone/base-civilizations/HolyRoman/Leaders/Theophanu';
 import ThirteenthDalaiLama from '@civ-clone/base-civilizations/Tibetan/Leaders/ThirteenthDalaiLama';
 import Thrimalo from '@civ-clone/base-civilizations/Tibetan/Leaders/Thrimalo';
 import Timur from '@civ-clone/base-civilizations/Timurid/Leaders/Timur';
@@ -136,13 +180,17 @@ import UrNammu from '@civ-clone/base-civilizations/Sumerian/Leaders/UrNammu';
 import UrhoKekkonen from '@civ-clone/base-civilizations/Finnish/Leaders/UrhoKekkonen';
 import ValdemarI from '@civ-clone/base-civilizations/Danish/Leaders/ValdemarI';
 import Vercingetorix from '@civ-clone/base-civilizations/ExtraLeaders/Celtic/Vercingetorix';
+import Victoria from '@civ-clone/base-civilizations/ExtraLeaders/English/Victoria';
 import Viesturs from '@civ-clone/base-civilizations/Latvian/Leaders/Viesturs';
 import VolodymyrTheGreat from '@civ-clone/base-civilizations/Ukrainian/Leaders/VolodymyrTheGreat';
 import VytautasTheGreat from '@civ-clone/base-civilizations/Lithuanian/Leaders/VytautasTheGreat';
 import WilfridLaurier from '@civ-clone/base-civilizations/Canadian/Leaders/WilfridLaurier';
+import Wilhelmina from '@civ-clone/base-civilizations/Dutch/Leaders/Wilhelmina';
+import WilliamOfOrange from '@civ-clone/base-civilizations/Dutch/Leaders/WilliamOfOrange';
 import YaroslavTheWise from '@civ-clone/base-civilizations/Ukrainian/Leaders/YaroslavTheWise';
 import YusufIbnTashfin from '@civ-clone/base-civilizations/Moroccan/Leaders/YusufIbnTashfin';
 import YusufMahamudIbrahim from '@civ-clone/base-civilizations/Somali/Leaders/YusufMahamudIbrahim';
+import ZaraYaqob from '@civ-clone/base-civilizations/ExtraLeaders/Ethiopian/ZaraYaqob';
 import ZigfridsAnnaMeierovics from '@civ-clone/base-civilizations/Latvian/Leaders/ZigfridsAnnaMeierovics';
 import { AttitudeTrait } from './attitudes';
 import Aggressive from '@civ-clone/base-leader-trait-aggression/Aggression/Aggressive';
@@ -313,6 +361,54 @@ export const rosterAttitudes: [
   [CyrusTheGreat, NormalAggression, Expansionist, Militaristic],
   [DariusI, NormalAggression, Perfectionist, Militaristic],
   [Boran, Friendly, Perfectionist, Civilized],
+  [AbdAlMalik, NormalAggression, Perfectionist, Civilized],
+  [HarunAlRashid, Friendly, Perfectionist, Civilized],
+  [ArwaAlSulayhi, Friendly, Perfectionist, Civilized],
+  [Saladin, NormalAggression, NormalDevelopment, Militaristic],
+  [JustinianI, Aggressive, Perfectionist, NormalMilitarism],
+  [BasilII, Aggressive, Expansionist, Militaristic],
+  [IreneOfAthens, NormalAggression, Perfectionist, Civilized],
+  [Theodora, NormalAggression, Perfectionist, Civilized],
+  [WilliamOfOrange, NormalAggression, NormalDevelopment, Civilized],
+  [MauriceOfNassau, Aggressive, NormalDevelopment, Militaristic],
+  [Wilhelmina, Friendly, Perfectionist, Civilized],
+  [HattusiliI, Aggressive, Expansionist, Militaristic],
+  [MursiliI, Aggressive, Expansionist, Militaristic],
+  [SuppiluliumaI, Aggressive, Expansionist, Militaristic],
+  [Puduhepa, Friendly, Perfectionist, Civilized],
+  [Hiawatha, Friendly, NormalDevelopment, Civilized],
+  [Jigonhsasee, Friendly, Perfectionist, Civilized],
+  [Canasatego, NormalAggression, NormalDevelopment, NormalMilitarism],
+  [TaejoWangGeon, NormalAggression, NormalDevelopment, NormalMilitarism],
+  [SejongTheGreat, Friendly, Perfectionist, Civilized],
+  [Seondeok, Friendly, Perfectionist, Civilized],
+  [KinichJanaabPakal, NormalAggression, Perfectionist, Civilized],
+  [SmokeJaguar, Aggressive, Expansionist, Militaristic],
+  [LadySixSky, Aggressive, NormalDevelopment, Militaristic],
+  [OsmanI, Aggressive, Expansionist, Militaristic],
+  [MehmedII, Aggressive, Expansionist, Militaristic],
+  [SuleimanTheMagnificent, Aggressive, Expansionist, Civilized],
+  [KosemSultan, NormalAggression, Perfectionist, Civilized],
+  [Charlemagne, Aggressive, Expansionist, Militaristic],
+  [OttoTheGreat, Aggressive, Expansionist, Militaristic],
+  [Theophanu, Friendly, Perfectionist, Civilized],
+  [FrederickBarbarossa, Aggressive, NormalDevelopment, Militaristic],
+  [JoaoII, NormalAggression, Expansionist, Civilized],
+  [HenryTheNavigator, Friendly, Expansionist, Civilized],
+  [ZaraYaqob, NormalAggression, Perfectionist, NormalMilitarism],
+  [FranklinDRoosevelt, Friendly, NormalDevelopment, NormalMilitarism],
+  [Cleopatra, Friendly, NormalDevelopment, Civilized],
+  [Hatshepsut, Friendly, Perfectionist, Civilized],
+  [Victoria, NormalAggression, Expansionist, Civilized],
+  [JoanOfArc, Aggressive, NormalDevelopment, Militaristic],
+  [LouisXIV, Aggressive, Perfectionist, Militaristic],
+  [CharlesDeGaulle, NormalAggression, Perfectionist, Militaristic],
+  [PeterTheGreat, Aggressive, Expansionist, Militaristic],
+  [QinShiHuang, Aggressive, Perfectionist, Militaristic],
+  [Pericles, NormalAggression, Perfectionist, Civilized],
+  [Ashoka, Friendly, Perfectionist, Civilized],
+  [KublaiKhan, Aggressive, Expansionist, Militaristic],
+  [Augustus, NormalAggression, Expansionist, Civilized],
 ];
 
 export default rosterAttitudes;

@@ -39,6 +39,15 @@ const Timurid_1 = __importDefault(require("@civ-clone/base-civilizations/Timurid
 const Tuvan_1 = __importDefault(require("@civ-clone/base-civilizations/Tuvan/Tuvan"));
 const Ukrainian_1 = __importDefault(require("@civ-clone/base-civilizations/Ukrainian/Ukrainian"));
 const Yoruba_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Yoruba"));
+const Arabian_1 = __importDefault(require("@civ-clone/base-civilizations/Arabian/Arabian"));
+const Byzantine_1 = __importDefault(require("@civ-clone/base-civilizations/Byzantine/Byzantine"));
+const Dutch_1 = __importDefault(require("@civ-clone/base-civilizations/Dutch/Dutch"));
+const Hittite_1 = __importDefault(require("@civ-clone/base-civilizations/Hittite/Hittite"));
+const Iroquois_1 = __importDefault(require("@civ-clone/base-civilizations/Iroquois/Iroquois"));
+const Korean_1 = __importDefault(require("@civ-clone/base-civilizations/Korean/Korean"));
+const Mayan_1 = __importDefault(require("@civ-clone/base-civilizations/Mayan/Mayan"));
+const Ottoman_1 = __importDefault(require("@civ-clone/base-civilizations/Ottoman/Ottoman"));
+const HolyRoman_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/HolyRoman"));
 /**
  * Where each civilization Civilization II hasn't got starts on its Earth: its capital, the first of its city names, in
  *  degrees north and east. civ2-earth-generator finds the land for it on each of its maps. The order is the add-on's
@@ -131,6 +140,24 @@ exports.earthStartPlaces = [
     [Irish_1.default, 53.3, -6.3],
     // Helsinki
     [Finnish_1.default, 60.2, 24.9],
+    // Mecca
+    [Arabian_1.default, 21.4, 39.8],
+    // Constantinople
+    [Byzantine_1.default, 41.0, 29.0],
+    // Amsterdam
+    [Dutch_1.default, 52.4, 4.9],
+    // Hattusa
+    [Hittite_1.default, 40.0, 34.6],
+    // Onondaga
+    [Iroquois_1.default, 42.9, -76.1],
+    // Seoul
+    [Korean_1.default, 37.6, 127.0],
+    // Tikal
+    [Mayan_1.default, 17.2, -89.6],
+    // Istanbul
+    [Ottoman_1.default, 41.0, 29.0],
+    // Aachen
+    [HolyRoman_1.default, 50.8, 6.1],
 ];
 exports.default = exports.earthStartPlaces;
 //# sourceMappingURL=earthStartPlaces.js.map

@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/civilizations-civ3",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "What Civilization III's rules need of the civilizations the Civilizations add-on brings: what each is good at, what it knows from the start, the governments it favours and shuns, and its culture group. Part of any game that has both, and of no other.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/plugin-civilizations.git",
@@ -18,9 +18,9 @@
     ]
   },
   "peerDependencies": {
-    "@civ-clone/base-civilizations": "^0.1.0",
+    "@civ-clone/base-civilizations": "^0.1.2",
     "@civ-clone/civ3": "*",
-    "@civ-clone/civilizations": "^0.4.0",
+    "@civ-clone/civilizations": "^0.5.0",
     "@civ-clone/core-civilization": "^0.1.9",
     "@civ-clone/core-government": "^0.1.7",
     "@civ-clone/core-science": "^0.1.11"

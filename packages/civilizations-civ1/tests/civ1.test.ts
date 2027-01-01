@@ -45,6 +45,7 @@ import '@civ-clone/civ1-earth-generator/registerEarthStartTiles';
 import '@civ-clone/civilizations';
 import { civilizations as roster } from '@civ-clone/base-civilizations/roster';
 import catalogue from '@civ-clone/civilizations/catalogue';
+import gameLeaders from '@civ-clone/civilizations/gameLeaders';
 import '../index';
 
 const rostered = roster.map(([CivilizationType]) => CivilizationType),
@@ -65,7 +66,7 @@ const rostered = roster.map(([CivilizationType]) => CivilizationType),
       !fromCiv2.includes(CivilizationType) &&
       !rostered.includes(CivilizationType)
   ),
-  leaders = catalogue.flatMap(([, leaders]) => leaders),
+  leaders = [...catalogue, ...gameLeaders].flatMap(([, leaders]) => leaders),
   axes = [
     [Friendly, NormalAggression, Aggressive],
     [Perfectionist, NormalDevelopment, Expansionist],
@@ -73,8 +74,8 @@ const rostered = roster.map(([CivilizationType]) => CivilizationType),
   ];
 
 describe('civilizations-civ1', (): void => {
-  it("registers the 50 civilizations after Civilization's own 14", (): void => {
-    expect(civilizations).to.have.lengthOf(50);
+  it("registers the 59 civilizations after Civilization's own 14", (): void => {
+    expect(civilizations).to.have.lengthOf(59);
 
     civilizations.forEach((CivilizationType) =>
       expect(
@@ -103,7 +104,7 @@ describe('civilizations-civ1', (): void => {
   });
 
   it("registers every leader, with one trait on each of Civ1's three axes", (): void => {
-    expect(leaders.length).to.be.at.least(100);
+    expect(leaders.length).to.be.at.least(190);
     expect(Object.values(Leaders)).to.have.lengthOf(25);
     expect(leaders).to.include.members(Object.values(Leaders));
 
@@ -113,7 +114,10 @@ describe('civilizations-civ1', (): void => {
           .entries()
           .filter((Registered) => Registered === LeaderType)
       ).to.have.lengthOf(1);
-      expect(civilizations).to.include(LeaderType.civilization());
+      expect([
+        ...civilizations,
+        ...gameLeaders.map(([CivilizationType]) => CivilizationType),
+      ]).to.include(LeaderType.civilization());
 
       const traits = traitRegistryInstance
         .entries()

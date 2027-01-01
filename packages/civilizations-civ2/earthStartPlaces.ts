@@ -43,6 +43,15 @@ import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
+import Arabian from '@civ-clone/base-civilizations/Arabian/Arabian';
+import Byzantine from '@civ-clone/base-civilizations/Byzantine/Byzantine';
+import Dutch from '@civ-clone/base-civilizations/Dutch/Dutch';
+import Hittite from '@civ-clone/base-civilizations/Hittite/Hittite';
+import Iroquois from '@civ-clone/base-civilizations/Iroquois/Iroquois';
+import Korean from '@civ-clone/base-civilizations/Korean/Korean';
+import Mayan from '@civ-clone/base-civilizations/Mayan/Mayan';
+import Ottoman from '@civ-clone/base-civilizations/Ottoman/Ottoman';
+import HolyRoman from '@civ-clone/base-civilizations/HolyRoman/HolyRoman';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 
 /**
@@ -141,6 +150,24 @@ export const earthStartPlaces: [
   [Irish, 53.3, -6.3],
   // Helsinki
   [Finnish, 60.2, 24.9],
+  // Mecca
+  [Arabian, 21.4, 39.8],
+  // Constantinople
+  [Byzantine, 41.0, 29.0],
+  // Amsterdam
+  [Dutch, 52.4, 4.9],
+  // Hattusa
+  [Hittite, 40.0, 34.6],
+  // Onondaga
+  [Iroquois, 42.9, -76.1],
+  // Seoul
+  [Korean, 37.6, 127.0],
+  // Tikal
+  [Mayan, 17.2, -89.6],
+  // Istanbul
+  [Ottoman, 41.0, 29.0],
+  // Aachen
+  [HolyRoman, 50.8, 6.1],
 ];
 
 export default earthStartPlaces;

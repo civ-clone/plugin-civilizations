@@ -13,6 +13,13 @@ import { tooClose } from '@civ-clone/civ2-earth-generator/registerCivilizationAl
 import leaderRows from '@civ-clone/civ2-civilization/data/leaders';
 import tribes from '@civ-clone/civ2-earth-generator/tribes';
 // As a game loads them: Civilization II's own rules, then the add-on, then this glue.
+import {
+  English,
+  Persian,
+  Russian,
+  Viking,
+  Zulu,
+} from '@civ-clone/civ2-civilization/Civilizations';
 import '@civ-clone/civ2-civilization';
 import '@civ-clone/civilizations';
 import added from '@civ-clone/civilizations/added';
@@ -39,6 +46,32 @@ describe('civilizations-civ2', (): void => {
         ).to.have.lengthOf(3)
       );
     });
+  });
+
+  it('gives civilizations the rules have the leaders they lack, after the rules’ own', (): void => {
+    const leadersOf = (CivilizationType: typeof Civilization): string[] =>
+      leaderRegistryInstance
+        .getByCivilization(CivilizationType)
+        .map(({ name }) => name);
+
+    expect(leadersOf(Russian)).to.eql([
+      'CatherineTheGreat',
+      'JosephStalin',
+      'PeterTheGreat',
+    ]);
+    expect(leadersOf(English)).to.eql([
+      'ElizabethI',
+      'WinstonChurchill',
+      'Victoria',
+    ]);
+    expect(leadersOf(Viking)).to.eql(['RagnarLodbrok', 'HaraldHardrada']);
+    expect(leadersOf(Persian)).to.eql([
+      'XerxesI',
+      'CyrusTheGreat',
+      'DariusI',
+      'Boran',
+    ]);
+    expect(leadersOf(Zulu)).to.eql(['Shaka']);
   });
 
   it('gives each a leader with attitudes, and a colour', (): void =>

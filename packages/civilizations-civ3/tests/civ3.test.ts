@@ -3,7 +3,14 @@ import {
   civilizationEntry,
   civilizationTable,
 } from '@civ-clone/civ3/civilization/civilizationTable';
-import { Japanese } from '@civ-clone/civ3/civilization/Civilizations';
+import {
+  Arabian,
+  Egyptian,
+  Japanese,
+  Russian,
+  Viking,
+  Zulu,
+} from '@civ-clone/civ3/civilization/Civilizations';
 import Argentine from '@civ-clone/base-civilizations/Argentine/Argentine';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import Danish from '@civ-clone/base-civilizations/Danish/Danish';
@@ -56,6 +63,32 @@ describe('civilizations-civ3', (): void => {
         ).to.have.lengthOf(3)
       );
     });
+  });
+
+  it('gives civilizations the rules have the leaders they lack, after the rules’ own', (): void => {
+    const leadersOf = (CivilizationType: typeof Civilization): string[] =>
+      leaderRegistryInstance
+        .getByCivilization(CivilizationType)
+        .map(({ name }) => name);
+
+    expect(leadersOf(Russian)).to.eql([
+      'CatherineTheGreat',
+      'JosephStalin',
+      'PeterTheGreat',
+    ]);
+    expect(leadersOf(Egyptian)).to.eql([
+      'Cleopatra',
+      'RamessesII',
+      'Hatshepsut',
+    ]);
+    expect(leadersOf(Viking)).to.eql(['RagnarLodbrok', 'HaraldHardrada']);
+    expect(leadersOf(Arabian)).to.eql([
+      'HarunAlRashid',
+      'AbdAlMalik',
+      'ArwaAlSulayhi',
+      'Saladin',
+    ]);
+    expect(leadersOf(Zulu)).to.eql(['Shaka']);
   });
 
   it('tells the rules of every one of them, and of no other', (): void => {

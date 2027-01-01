@@ -190,6 +190,19 @@ describe('civilizations-civ1', (): void => {
       );
     });
 
+    it(`starts each civilization on land on ${key}`, (): void => {
+      const rows = map.map.base.trim().split(/\s+/);
+
+      expect(rows).to.have.lengthOf(height);
+
+      earthStartTiles.forEach(([CivilizationType, startTiles]) => {
+        const { x, y } = startTiles[key];
+
+        // Neither Ocean nor Coast.
+        expect('GPDTS', CivilizationType.name).to.include(rows[y][x]);
+      });
+    });
+
     it(`gives each civilization its start on ${key}`, (): void => {
       const world = {
         width: () => width,

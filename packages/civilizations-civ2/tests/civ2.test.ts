@@ -10,30 +10,68 @@ import { instance as leaderRegistryInstance } from '@civ-clone/core-civilization
 import { instance as traitRegistryInstance } from '@civ-clone/core-civilization/TraitRegistry';
 import { startsOn } from '@civ-clone/civ2-earth-generator/startTiles';
 import { tooClose } from '@civ-clone/civ2-earth-generator/registerCivilizationAllowed';
+import leaderRows from '@civ-clone/civ2-civilization/data/leaders';
 import tribes from '@civ-clone/civ2-earth-generator/tribes';
 // As a game loads them: Civilization II's own rules, then the add-on, then this glue.
+import {
+  English,
+  Persian,
+  Russian,
+  Viking,
+  Zulu,
+} from '@civ-clone/civ2-civilization/Civilizations';
 import '@civ-clone/civ2-civilization';
 import '@civ-clone/civilizations';
 import added from '@civ-clone/civilizations/added';
 import '../index';
 
 describe('civilizations-civ2', (): void => {
-  it('adds the 43 civilizations Civilization II hasn’t got after its own 21, which it leaves alone', (): void => {
+  it('adds the 52 civilizations Civilization II hasn’t got after its own 21, which get the leaders they lack', (): void => {
     const all = civilizationRegistryInstance.entries();
 
-    expect(all).to.have.lengthOf(64);
+    expect(all).to.have.lengthOf(73);
     expect([...all.slice(0, 21)]).to.have.members([...tribes]);
     expect(all.slice(21)).to.eql(added);
-    // Each tribe keeps its one leader, with one trait on each of the three axes.
+    // Each tribe's own leader is first, and every one has one trait on each of the three axes.
     tribes.forEach((Tribe) => {
       const leaders = leaderRegistryInstance.getByCivilization(Tribe);
 
-      expect(leaders, Tribe.name).to.have.lengthOf(1);
-      expect(
-        traitRegistryInstance.getByLeader(leaders[0]!),
-        Tribe.name
-      ).to.have.lengthOf(3);
+      expect(leaders[0], Tribe.name).to.equal(
+        leaderRows.find(({ Leader }) => Leader.civilization() === Tribe)!.Leader
+      );
+      leaders.forEach((LeaderType) =>
+        expect(
+          traitRegistryInstance.getByLeader(LeaderType),
+          LeaderType.name
+        ).to.have.lengthOf(3)
+      );
     });
+  });
+
+  it('gives civilizations the rules have the leaders they lack, after the rules’ own', (): void => {
+    const leadersOf = (CivilizationType: typeof Civilization): string[] =>
+      leaderRegistryInstance
+        .getByCivilization(CivilizationType)
+        .map(({ name }) => name);
+
+    expect(leadersOf(Russian)).to.eql([
+      'CatherineTheGreat',
+      'JosephStalin',
+      'PeterTheGreat',
+    ]);
+    expect(leadersOf(English)).to.eql([
+      'ElizabethI',
+      'WinstonChurchill',
+      'Victoria',
+    ]);
+    expect(leadersOf(Viking)).to.eql(['RagnarLodbrok', 'HaraldHardrada']);
+    expect(leadersOf(Persian)).to.eql([
+      'XerxesI',
+      'CyrusTheGreat',
+      'DariusI',
+      'Boran',
+    ]);
+    expect(leadersOf(Zulu)).to.eql(['Shaka']);
   });
 
   it('gives each a leader with attitudes, and a colour', (): void =>
@@ -92,7 +130,7 @@ describe('civilizations-civ2', (): void => {
         }
       });
 
-      // 43, 53 and 61 of the 64, smallest Earth first.
+      // 43, 56 and 66 of the 73, smallest Earth first.
       expect(chosen.length).to.be.at.least(40);
       added
         .filter((CivilizationType) => chosen.includes(CivilizationType))

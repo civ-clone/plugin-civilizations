@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.rosterAttitudes = void 0;
+const AbdAlMalik_1 = __importDefault(require("@civ-clone/base-civilizations/Arabian/Leaders/AbdAlMalik"));
 const Abiodun_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Leaders/Abiodun"));
 const AblaiKhan_1 = __importDefault(require("@civ-clone/base-civilizations/Kazakh/Leaders/AblaiKhan"));
 const AdenAbdullahOsman_1 = __importDefault(require("@civ-clone/base-civilizations/Somali/Leaders/AdenAbdullahOsman"));
@@ -17,8 +18,12 @@ const AmanullahKhan_1 = __importDefault(require("@civ-clone/base-civilizations/A
 const Andrianampoinimerina_1 = __importDefault(require("@civ-clone/base-civilizations/Malagasy/Leaders/Andrianampoinimerina"));
 const Araweelo_1 = __importDefault(require("@civ-clone/base-civilizations/Somali/Leaders/Araweelo"));
 const ArnulfoArias_1 = __importDefault(require("@civ-clone/base-civilizations/Panamanian/Leaders/ArnulfoArias"));
+const ArwaAlSulayhi_1 = __importDefault(require("@civ-clone/base-civilizations/Arabian/Leaders/ArwaAlSulayhi"));
+const Ashoka_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Indian/Ashoka"));
 const Asparuh_1 = __importDefault(require("@civ-clone/base-civilizations/Bulgarian/Leaders/Asparuh"));
+const Augustus_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Roman/Augustus"));
 const BartolomeMitre_1 = __importDefault(require("@civ-clone/base-civilizations/Argentine/Leaders/BartolomeMitre"));
+const BasilII_1 = __importDefault(require("@civ-clone/base-civilizations/Byzantine/Leaders/BasilII"));
 const BelisarioPorras_1 = __importDefault(require("@civ-clone/base-civilizations/Panamanian/Leaders/BelisarioPorras"));
 const BernardinoRivadavia_1 = __importDefault(require("@civ-clone/base-civilizations/Argentine/Leaders/BernardinoRivadavia"));
 const BolesawITheBrave_1 = __importDefault(require("@civ-clone/base-civilizations/Polish/Leaders/BolesawITheBrave"));
@@ -27,11 +32,15 @@ const BorisI_1 = __importDefault(require("@civ-clone/base-civilizations/Bulgaria
 const Boudica_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Celtic/Boudica"));
 const BrianBoru_1 = __importDefault(require("@civ-clone/base-civilizations/Irish/Leaders/BrianBoru"));
 const CGEMannerheim_1 = __importDefault(require("@civ-clone/base-civilizations/Finnish/Leaders/CGEMannerheim"));
+const Canasatego_1 = __importDefault(require("@civ-clone/base-civilizations/Iroquois/Leaders/Canasatego"));
 const CarolI_1 = __importDefault(require("@civ-clone/base-civilizations/Romanian/Leaders/CarolI"));
 const Cartimandua_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Celtic/Cartimandua"));
 const CasimirIIITheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/Polish/Leaders/CasimirIIITheGreat"));
+const Charlemagne_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/Leaders/Charlemagne"));
+const CharlesDeGaulle_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/French/CharlesDeGaulle"));
 const CharlesIV_1 = __importDefault(require("@civ-clone/base-civilizations/Czech/Leaders/CharlesIV"));
 const ChristianIV_1 = __importDefault(require("@civ-clone/base-civilizations/Danish/Leaders/ChristianIV"));
+const Cleopatra_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Egyptian/Cleopatra"));
 const CyrusTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Persian/CyrusTheGreat"));
 const DariusI_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Persian/DariusI"));
 const DavidI_1 = __importDefault(require("@civ-clone/base-civilizations/Scottish/Leaders/DavidI"));
@@ -44,12 +53,20 @@ const EamonDeValera_1 = __importDefault(require("@civ-clone/base-civilizations/I
 const EdmundBarton_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Australian/EdmundBarton"));
 const FifthDalaiLama_1 = __importDefault(require("@civ-clone/base-civilizations/Tibetan/Leaders/FifthDalaiLama"));
 const FranciscoDePaulaSantander_1 = __importDefault(require("@civ-clone/base-civilizations/Colombian/Leaders/FranciscoDePaulaSantander"));
+const FranklinDRoosevelt_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/American/FranklinDRoosevelt"));
+const FrederickBarbarossa_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/Leaders/FrederickBarbarossa"));
 const Gediminas_1 = __importDefault(require("@civ-clone/base-civilizations/Lithuanian/Leaders/Gediminas"));
 const GetulioVargas_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Brazilian/GetulioVargas"));
 const Gilgamesh_1 = __importDefault(require("@civ-clone/base-civilizations/Sumerian/Leaders/Gilgamesh"));
 const GrainneNiMhaille_1 = __importDefault(require("@civ-clone/base-civilizations/Irish/Leaders/GrainneNiMhaille"));
 const Gudea_1 = __importDefault(require("@civ-clone/base-civilizations/Sumerian/Leaders/Gudea"));
+const HarunAlRashid_1 = __importDefault(require("@civ-clone/base-civilizations/Arabian/Leaders/HarunAlRashid"));
+const Hatshepsut_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Egyptian/Hatshepsut"));
+const HattusiliI_1 = __importDefault(require("@civ-clone/base-civilizations/Hittite/Leaders/HattusiliI"));
+const HenryTheNavigator_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Portuguese/HenryTheNavigator"));
+const Hiawatha_1 = __importDefault(require("@civ-clone/base-civilizations/Iroquois/Leaders/Hiawatha"));
 const HusaynBayqara_1 = __importDefault(require("@civ-clone/base-civilizations/Timurid/Leaders/HusaynBayqara"));
+const IreneOfAthens_1 = __importDefault(require("@civ-clone/base-civilizations/Byzantine/Leaders/IreneOfAthens"));
 const IsabelPrincessImperial_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Brazilian/IsabelPrincessImperial"));
 const IsabellaClaraEugenia_1 = __importDefault(require("@civ-clone/base-civilizations/Belgian/Leaders/IsabellaClaraEugenia"));
 const IvanAsenII_1 = __importDefault(require("@civ-clone/base-civilizations/Bulgarian/Leaders/IvanAsenII"));
@@ -60,9 +77,13 @@ const JanSmuts_1 = __importDefault(require("@civ-clone/base-civilizations/SouthA
 const JanibekKhan_1 = __importDefault(require("@civ-clone/base-civilizations/Kazakh/Leaders/JanibekKhan"));
 const JanisCakste_1 = __importDefault(require("@civ-clone/base-civilizations/Latvian/Leaders/JanisCakste"));
 const JayasthitiMalla_1 = __importDefault(require("@civ-clone/base-civilizations/Nepalese/Leaders/JayasthitiMalla"));
+const Jigonhsasee_1 = __importDefault(require("@civ-clone/base-civilizations/Iroquois/Leaders/Jigonhsasee"));
+const JoanOfArc_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/French/JoanOfArc"));
+const JoaoII_1 = __importDefault(require("@civ-clone/base-civilizations/Portuguese/Leaders/JoaoII"));
 const JohnAMacdonald_1 = __importDefault(require("@civ-clone/base-civilizations/Canadian/Leaders/JohnAMacdonald"));
 const JuanPeron_1 = __importDefault(require("@civ-clone/base-civilizations/Argentine/Leaders/JuanPeron"));
 const JungBahadurRana_1 = __importDefault(require("@civ-clone/base-civilizations/Nepalese/Leaders/JungBahadurRana"));
+const JustinianI_1 = __importDefault(require("@civ-clone/base-civilizations/Byzantine/Leaders/JustinianI"));
 const KJStahlberg_1 = __importDefault(require("@civ-clone/base-civilizations/Finnish/Leaders/KJStahlberg"));
 const Kaloyan_1 = __importDefault(require("@civ-clone/base-civilizations/Bulgarian/Leaders/Kaloyan"));
 const KarlisUlmanis_1 = __importDefault(require("@civ-clone/base-civilizations/Latvian/Leaders/KarlisUlmanis"));
@@ -70,13 +91,18 @@ const KasymKhan_1 = __importDefault(require("@civ-clone/base-civilizations/Kazak
 const KennethMacAlpin_1 = __importDefault(require("@civ-clone/base-civilizations/Scottish/Leaders/KennethMacAlpin"));
 const KereiKhan_1 = __importDefault(require("@civ-clone/base-civilizations/Kazakh/Leaders/KereiKhan"));
 const KhertekAnchimaaToka_1 = __importDefault(require("@civ-clone/base-civilizations/Tuvan/Leaders/KhertekAnchimaaToka"));
+const KinichJanaabPakal_1 = __importDefault(require("@civ-clone/base-civilizations/Mayan/Leaders/KinichJanaabPakal"));
+const KosemSultan_1 = __importDefault(require("@civ-clone/base-civilizations/Ottoman/Leaders/KosemSultan"));
 const Kubaba_1 = __importDefault(require("@civ-clone/base-civilizations/Sumerian/Leaders/Kubaba"));
+const KublaiKhan_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Mongol/KublaiKhan"));
+const LadySixSky_1 = __importDefault(require("@civ-clone/base-civilizations/Mayan/Leaders/LadySixSky"));
 const LajosKossuth_1 = __importDefault(require("@civ-clone/base-civilizations/Hungarian/Leaders/LajosKossuth"));
 const LalitTripuraSundari_1 = __importDefault(require("@civ-clone/base-civilizations/Nepalese/Leaders/LalitTripuraSundari"));
 const LeopoldI_1 = __importDefault(require("@civ-clone/base-civilizations/Belgian/Leaders/LeopoldI"));
 const LesterBPearson_1 = __importDefault(require("@civ-clone/base-civilizations/Canadian/Leaders/LesterBPearson"));
 const Libuse_1 = __importDefault(require("@civ-clone/base-civilizations/Czech/Leaders/Libuse"));
 const LouisBotha_1 = __importDefault(require("@civ-clone/base-civilizations/SouthAfrican/Leaders/LouisBotha"));
+const LouisXIV_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/French/LouisXIV"));
 const MahmudShah_1 = __importDefault(require("@civ-clone/base-civilizations/Malay/Leaders/MahmudShah"));
 const MansurShah_1 = __importDefault(require("@civ-clone/base-civilizations/Malay/Leaders/MansurShah"));
 const ManuelAmadorGuerrero_1 = __importDefault(require("@civ-clone/base-civilizations/Panamanian/Leaders/ManuelAmadorGuerrero"));
@@ -89,6 +115,8 @@ const MaryOfHungary_1 = __importDefault(require("@civ-clone/base-civilizations/H
 const MaryQueenOfScots_1 = __importDefault(require("@civ-clone/base-civilizations/Scottish/Leaders/MaryQueenOfScots"));
 const MatthiasCorvinus_1 = __importDefault(require("@civ-clone/base-civilizations/Hungarian/Leaders/MatthiasCorvinus"));
 const MatusCakTrenciansky_1 = __importDefault(require("@civ-clone/base-civilizations/Slovak/Leaders/MatusCakTrenciansky"));
+const MauriceOfNassau_1 = __importDefault(require("@civ-clone/base-civilizations/Dutch/Leaders/MauriceOfNassau"));
+const MehmedII_1 = __importDefault(require("@civ-clone/base-civilizations/Ottoman/Leaders/MehmedII"));
 const MichaelCollins_1 = __importDefault(require("@civ-clone/base-civilizations/Irish/Leaders/MichaelCollins"));
 const MichaelTheBrave_1 = __importDefault(require("@civ-clone/base-civilizations/Romanian/Leaders/MichaelTheBrave"));
 const Mindaugas_1 = __importDefault(require("@civ-clone/base-civilizations/Lithuanian/Leaders/Mindaugas"));
@@ -96,17 +124,24 @@ const MohammedAbdullahHassan_1 = __importDefault(require("@civ-clone/base-civili
 const MohammedV_1 = __importDefault(require("@civ-clone/base-civilizations/Moroccan/Leaders/MohammedV"));
 const MongushBuyanBadyrgy_1 = __importDefault(require("@civ-clone/base-civilizations/Tuvan/Leaders/MongushBuyanBadyrgy"));
 const MoulayIsmail_1 = __importDefault(require("@civ-clone/base-civilizations/Moroccan/Leaders/MoulayIsmail"));
+const MursiliI_1 = __importDefault(require("@civ-clone/base-civilizations/Hittite/Leaders/MursiliI"));
 const NelsonMandela_1 = __importDefault(require("@civ-clone/base-civilizations/SouthAfrican/Leaders/NelsonMandela"));
 const Oduduwa_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Leaders/Oduduwa"));
 const OlgaOfKyiv_1 = __importDefault(require("@civ-clone/base-civilizations/Ukrainian/Leaders/OlgaOfKyiv"));
 const Oranmiyan_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Leaders/Oranmiyan"));
 const Orompoto_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Leaders/Orompoto"));
+const OsmanI_1 = __importDefault(require("@civ-clone/base-civilizations/Ottoman/Leaders/OsmanI"));
+const OttoTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/Leaders/OttoTheGreat"));
 const OttokarII_1 = __importDefault(require("@civ-clone/base-civilizations/Czech/Leaders/OttokarII"));
 const Parameswara_1 = __importDefault(require("@civ-clone/base-civilizations/Malay/Leaders/Parameswara"));
+const Pericles_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Greek/Pericles"));
+const PeterTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Russian/PeterTheGreat"));
 const PotatauTeWherowhero_1 = __importDefault(require("@civ-clone/base-civilizations/Maori/Leaders/PotatauTeWherowhero"));
 const Pribina_1 = __importDefault(require("@civ-clone/base-civilizations/Slovak/Leaders/Pribina"));
 const PrincessMilica_1 = __importDefault(require("@civ-clone/base-civilizations/Serbian/Leaders/PrincessMilica"));
 const PrithviNarayanShah_1 = __importDefault(require("@civ-clone/base-civilizations/Nepalese/Leaders/PrithviNarayanShah"));
+const Puduhepa_1 = __importDefault(require("@civ-clone/base-civilizations/Hittite/Leaders/Puduhepa"));
+const QinShiHuang_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Chinese/QinShiHuang"));
 const RadamaI_1 = __importDefault(require("@civ-clone/base-civilizations/Malagasy/Leaders/RadamaI"));
 const RafaelNunez_1 = __importDefault(require("@civ-clone/base-civilizations/Colombian/Leaders/RafaelNunez"));
 const RajendraLaxmi_1 = __importDefault(require("@civ-clone/base-civilizations/Nepalese/Leaders/RajendraLaxmi"));
@@ -117,21 +152,30 @@ const RatuHijau_1 = __importDefault(require("@civ-clone/base-civilizations/Malay
 const RedCloud_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Sioux/RedCloud"));
 const RobertMenzies_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Australian/RobertMenzies"));
 const RobertTheBruce_1 = __importDefault(require("@civ-clone/base-civilizations/Scottish/Leaders/RobertTheBruce"));
+const Saladin_1 = __importDefault(require("@civ-clone/base-civilizations/Arabian/Leaders/Saladin"));
 const SayyidaAlHurra_1 = __importDefault(require("@civ-clone/base-civilizations/Moroccan/Leaders/SayyidaAlHurra"));
+const SejongTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/Korean/Leaders/SejongTheGreat"));
+const Seondeok_1 = __importDefault(require("@civ-clone/base-civilizations/Korean/Leaders/Seondeok"));
 const ShahRukh_1 = __importDefault(require("@civ-clone/base-civilizations/Timurid/Leaders/ShahRukh"));
 const Shulgi_1 = __importDefault(require("@civ-clone/base-civilizations/Sumerian/Leaders/Shulgi"));
 const SimeonITheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/Bulgarian/Leaders/SimeonITheGreat"));
 const SimonBolivar_1 = __importDefault(require("@civ-clone/base-civilizations/Colombian/Leaders/SimonBolivar"));
+const SmokeJaguar_1 = __importDefault(require("@civ-clone/base-civilizations/Mayan/Leaders/SmokeJaguar"));
 const SongtsenGampo_1 = __importDefault(require("@civ-clone/base-civilizations/Tibetan/Leaders/SongtsenGampo"));
 const SpottedTail_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Sioux/SpottedTail"));
 const StefanDusan_1 = __importDefault(require("@civ-clone/base-civilizations/Serbian/Leaders/StefanDusan"));
 const StefanNemanja_1 = __importDefault(require("@civ-clone/base-civilizations/Serbian/Leaders/StefanNemanja"));
 const StephenI_1 = __importDefault(require("@civ-clone/base-civilizations/Hungarian/Leaders/StephenI"));
 const StephenTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/Romanian/Leaders/StephenTheGreat"));
+const SuleimanTheMagnificent_1 = __importDefault(require("@civ-clone/base-civilizations/Ottoman/Leaders/SuleimanTheMagnificent"));
+const SuppiluliumaI_1 = __importDefault(require("@civ-clone/base-civilizations/Hittite/Leaders/SuppiluliumaI"));
 const SvatoplukI_1 = __importDefault(require("@civ-clone/base-civilizations/Slovak/Leaders/SvatoplukI"));
+const TaejoWangGeon_1 = __importDefault(require("@civ-clone/base-civilizations/Korean/Leaders/TaejoWangGeon"));
 const TaukeKhan_1 = __importDefault(require("@civ-clone/base-civilizations/Kazakh/Leaders/TaukeKhan"));
 const Tawhiao_1 = __importDefault(require("@civ-clone/base-civilizations/Maori/Leaders/Tawhiao"));
 const TeAtairangikaahu_1 = __importDefault(require("@civ-clone/base-civilizations/Maori/Leaders/TeAtairangikaahu"));
+const Theodora_1 = __importDefault(require("@civ-clone/base-civilizations/Byzantine/Leaders/Theodora"));
+const Theophanu_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/Leaders/Theophanu"));
 const ThirteenthDalaiLama_1 = __importDefault(require("@civ-clone/base-civilizations/Tibetan/Leaders/ThirteenthDalaiLama"));
 const Thrimalo_1 = __importDefault(require("@civ-clone/base-civilizations/Tibetan/Leaders/Thrimalo"));
 const Timur_1 = __importDefault(require("@civ-clone/base-civilizations/Timurid/Leaders/Timur"));
@@ -142,13 +186,17 @@ const UrNammu_1 = __importDefault(require("@civ-clone/base-civilizations/Sumeria
 const UrhoKekkonen_1 = __importDefault(require("@civ-clone/base-civilizations/Finnish/Leaders/UrhoKekkonen"));
 const ValdemarI_1 = __importDefault(require("@civ-clone/base-civilizations/Danish/Leaders/ValdemarI"));
 const Vercingetorix_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Celtic/Vercingetorix"));
+const Victoria_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/English/Victoria"));
 const Viesturs_1 = __importDefault(require("@civ-clone/base-civilizations/Latvian/Leaders/Viesturs"));
 const VolodymyrTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/Ukrainian/Leaders/VolodymyrTheGreat"));
 const VytautasTheGreat_1 = __importDefault(require("@civ-clone/base-civilizations/Lithuanian/Leaders/VytautasTheGreat"));
 const WilfridLaurier_1 = __importDefault(require("@civ-clone/base-civilizations/Canadian/Leaders/WilfridLaurier"));
+const Wilhelmina_1 = __importDefault(require("@civ-clone/base-civilizations/Dutch/Leaders/Wilhelmina"));
+const WilliamOfOrange_1 = __importDefault(require("@civ-clone/base-civilizations/Dutch/Leaders/WilliamOfOrange"));
 const YaroslavTheWise_1 = __importDefault(require("@civ-clone/base-civilizations/Ukrainian/Leaders/YaroslavTheWise"));
 const YusufIbnTashfin_1 = __importDefault(require("@civ-clone/base-civilizations/Moroccan/Leaders/YusufIbnTashfin"));
 const YusufMahamudIbrahim_1 = __importDefault(require("@civ-clone/base-civilizations/Somali/Leaders/YusufMahamudIbrahim"));
+const ZaraYaqob_1 = __importDefault(require("@civ-clone/base-civilizations/ExtraLeaders/Ethiopian/ZaraYaqob"));
 const ZigfridsAnnaMeierovics_1 = __importDefault(require("@civ-clone/base-civilizations/Latvian/Leaders/ZigfridsAnnaMeierovics"));
 const Aggressive_1 = __importDefault(require("@civ-clone/base-leader-trait-aggression/Aggression/Aggressive"));
 const Civilized_1 = __importDefault(require("@civ-clone/base-leader-trait-militarism/Militarism/Civilized"));
@@ -311,6 +359,54 @@ exports.rosterAttitudes = [
     [CyrusTheGreat_1.default, Normal_1.default, Expansionist_1.default, Militaristic_1.default],
     [DariusI_1.default, Normal_1.default, Perfectionist_1.default, Militaristic_1.default],
     [Boran_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [AbdAlMalik_1.default, Normal_1.default, Perfectionist_1.default, Civilized_1.default],
+    [HarunAlRashid_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [ArwaAlSulayhi_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Saladin_1.default, Normal_1.default, Normal_2.default, Militaristic_1.default],
+    [JustinianI_1.default, Aggressive_1.default, Perfectionist_1.default, Normal_3.default],
+    [BasilII_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [IreneOfAthens_1.default, Normal_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Theodora_1.default, Normal_1.default, Perfectionist_1.default, Civilized_1.default],
+    [WilliamOfOrange_1.default, Normal_1.default, Normal_2.default, Civilized_1.default],
+    [MauriceOfNassau_1.default, Aggressive_1.default, Normal_2.default, Militaristic_1.default],
+    [Wilhelmina_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [HattusiliI_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [MursiliI_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [SuppiluliumaI_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [Puduhepa_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Hiawatha_1.default, Friendly_1.default, Normal_2.default, Civilized_1.default],
+    [Jigonhsasee_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Canasatego_1.default, Normal_1.default, Normal_2.default, Normal_3.default],
+    [TaejoWangGeon_1.default, Normal_1.default, Normal_2.default, Normal_3.default],
+    [SejongTheGreat_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Seondeok_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [KinichJanaabPakal_1.default, Normal_1.default, Perfectionist_1.default, Civilized_1.default],
+    [SmokeJaguar_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [LadySixSky_1.default, Aggressive_1.default, Normal_2.default, Militaristic_1.default],
+    [OsmanI_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [MehmedII_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [SuleimanTheMagnificent_1.default, Aggressive_1.default, Expansionist_1.default, Civilized_1.default],
+    [KosemSultan_1.default, Normal_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Charlemagne_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [OttoTheGreat_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [Theophanu_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [FrederickBarbarossa_1.default, Aggressive_1.default, Normal_2.default, Militaristic_1.default],
+    [JoaoII_1.default, Normal_1.default, Expansionist_1.default, Civilized_1.default],
+    [HenryTheNavigator_1.default, Friendly_1.default, Expansionist_1.default, Civilized_1.default],
+    [ZaraYaqob_1.default, Normal_1.default, Perfectionist_1.default, Normal_3.default],
+    [FranklinDRoosevelt_1.default, Friendly_1.default, Normal_2.default, Normal_3.default],
+    [Cleopatra_1.default, Friendly_1.default, Normal_2.default, Civilized_1.default],
+    [Hatshepsut_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Victoria_1.default, Normal_1.default, Expansionist_1.default, Civilized_1.default],
+    [JoanOfArc_1.default, Aggressive_1.default, Normal_2.default, Militaristic_1.default],
+    [LouisXIV_1.default, Aggressive_1.default, Perfectionist_1.default, Militaristic_1.default],
+    [CharlesDeGaulle_1.default, Normal_1.default, Perfectionist_1.default, Militaristic_1.default],
+    [PeterTheGreat_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [QinShiHuang_1.default, Aggressive_1.default, Perfectionist_1.default, Militaristic_1.default],
+    [Pericles_1.default, Normal_1.default, Perfectionist_1.default, Civilized_1.default],
+    [Ashoka_1.default, Friendly_1.default, Perfectionist_1.default, Civilized_1.default],
+    [KublaiKhan_1.default, Aggressive_1.default, Expansionist_1.default, Militaristic_1.default],
+    [Augustus_1.default, Normal_1.default, Expansionist_1.default, Civilized_1.default],
 ];
 exports.default = exports.rosterAttitudes;
 //# sourceMappingURL=rosterAttitudes.js.map

@@ -3,7 +3,14 @@ import {
   civilizationEntry,
   civilizationTable,
 } from '@civ-clone/civ3/civilization/civilizationTable';
-import { Japanese } from '@civ-clone/civ3/civilization/Civilizations';
+import {
+  Arabian,
+  Egyptian,
+  Japanese,
+  Russian,
+  Viking,
+  Zulu,
+} from '@civ-clone/civ3/civilization/Civilizations';
 import Argentine from '@civ-clone/base-civilizations/Argentine/Argentine';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import Danish from '@civ-clone/base-civilizations/Danish/Danish';
@@ -27,10 +34,10 @@ const names = (types: { name: string }[]): string[] =>
   types.map(({ name }) => name).sort();
 
 describe('civilizations-civ3', (): void => {
-  it('adds the 41 civilizations Civilization III hasn’t got after its own 31, which it leaves alone', (): void => {
+  it('adds the 42 civilizations Civilization III hasn’t got after its own 31, which get the leaders they lack', (): void => {
     const all = civilizationRegistryInstance.entries();
 
-    expect(all).to.have.lengthOf(72);
+    expect(all).to.have.lengthOf(73);
     expect(names(all.slice(0, 31))).to.eql(
       names(civilizationTable.map(({ civilization }) => civilization))
     );
@@ -40,10 +47,48 @@ describe('civilizations-civ3', (): void => {
         civilizationEntry(entry.civilization) === entry,
         entry.civilization.name
       ).to.equal(true);
-      expect(
-        names(leaderRegistryInstance.getByCivilization(entry.civilization))
-      ).to.eql([entry.leader.name]);
+
+      const leaders = leaderRegistryInstance.getByCivilization(
+        entry.civilization
+      );
+
+      // The rules' own leader is first.
+      expect(leaders[0] === entry.leader, entry.civilization.name).to.equal(
+        true
+      );
+      leaders.forEach((leader) =>
+        expect(
+          traitRegistryInstance.getByLeader(leader),
+          leader.name
+        ).to.have.lengthOf(3)
+      );
     });
+  });
+
+  it('gives civilizations the rules have the leaders they lack, after the rules’ own', (): void => {
+    const leadersOf = (CivilizationType: typeof Civilization): string[] =>
+      leaderRegistryInstance
+        .getByCivilization(CivilizationType)
+        .map(({ name }) => name);
+
+    expect(leadersOf(Russian)).to.eql([
+      'CatherineTheGreat',
+      'JosephStalin',
+      'PeterTheGreat',
+    ]);
+    expect(leadersOf(Egyptian)).to.eql([
+      'Cleopatra',
+      'RamessesII',
+      'Hatshepsut',
+    ]);
+    expect(leadersOf(Viking)).to.eql(['RagnarLodbrok', 'HaraldHardrada']);
+    expect(leadersOf(Arabian)).to.eql([
+      'HarunAlRashid',
+      'AbdAlMalik',
+      'ArwaAlSulayhi',
+      'Saladin',
+    ]);
+    expect(leadersOf(Zulu)).to.eql(['Shaka']);
   });
 
   it('tells the rules of every one of them, and of no other', (): void => {

@@ -32,6 +32,15 @@ import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
+import Arabian from '@civ-clone/base-civilizations/Arabian/Arabian';
+import Byzantine from '@civ-clone/base-civilizations/Byzantine/Byzantine';
+import Dutch from '@civ-clone/base-civilizations/Dutch/Dutch';
+import Hittite from '@civ-clone/base-civilizations/Hittite/Hittite';
+import Iroquois from '@civ-clone/base-civilizations/Iroquois/Iroquois';
+import Korean from '@civ-clone/base-civilizations/Korean/Korean';
+import Mayan from '@civ-clone/base-civilizations/Mayan/Mayan';
+import Ottoman from '@civ-clone/base-civilizations/Ottoman/Ottoman';
+import HolyRoman from '@civ-clone/base-civilizations/HolyRoman/HolyRoman';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile';
 
@@ -39,7 +48,9 @@ import { StartTilesBySize } from '@civ-clone/civ1-earth-generator/EarthStartTile
 //  nearest its capital (else Forest, Hills or Tundra, where there's none within 10), off every other start's tile, with
 //  the others where they are. Civilization V's Earth maps mark no rivers, so a start there by a desert river (Timbuktu,
 //  Ur, Kabul, Samarkand) is on Desert. Many are too close to a neighbour's start to play beside it there, which
-//  `registerCivilizationAllowed` sees to (civ-clone/web-renderer#2298).
+//  `registerCivilizationAllowed` sees to (civ-clone/web-renderer#2298). From the Arabs on, a hexagonal map's Forest or
+//  Hills within 3 comes before Grassland, Plains or River further away, which was often across the sea. Where that was
+//  a city state's start (plugin-city-states), it's on other good land close by.
 export const rosterEarthStartTiles: [typeof Civilization, StartTilesBySize][] =
   [
     [
@@ -652,6 +663,168 @@ export const rosterEarthStartTiles: [typeof Civilization, StartTilesBySize][] =
         'hex-odd-r/earth-civ5/80x52': { x: 41, y: 7 },
         'hex-odd-r/earth-civ5/104x64': { x: 56, y: 10 },
         'hex-odd-r/earth-civ5/128x80': { x: 69, y: 10 },
+      },
+    ],
+    [
+      Arabian,
+      {
+        '80x50': { x: 45, y: 26 },
+        '104x65': { x: 58, y: 34 },
+        '128x80': { x: 72, y: 42 },
+        'hex-odd-r/earth/56x36': { x: 30, y: 17 },
+        'hex-odd-r/earth/66x42': { x: 37, y: 22 },
+        'hex-odd-r/earth/80x52': { x: 44, y: 27 },
+        'hex-odd-r/earth/104x64': { x: 57, y: 33 },
+        'hex-odd-r/earth/128x80': { x: 72, y: 42 },
+        'hex-odd-r/earth-civ5/56x36': { x: 33, y: 17 },
+        'hex-odd-r/earth-civ5/66x42': { x: 41, y: 20 },
+        'hex-odd-r/earth-civ5/80x52': { x: 44, y: 21 },
+        'hex-odd-r/earth-civ5/104x64': { x: 62, y: 29 },
+        'hex-odd-r/earth-civ5/128x80': { x: 76, y: 38 },
+      },
+    ],
+    [
+      Byzantine,
+      {
+        '80x50': { x: 42, y: 17 },
+        '104x65': { x: 55, y: 25 },
+        '128x80': { x: 67, y: 30 },
+        'hex-odd-r/earth/56x36': { x: 30, y: 12 },
+        'hex-odd-r/earth/66x42': { x: 35, y: 14 },
+        'hex-odd-r/earth/80x52': { x: 42, y: 20 },
+        'hex-odd-r/earth/104x64': { x: 55, y: 24 },
+        'hex-odd-r/earth/128x80': { x: 67, y: 30 },
+        'hex-odd-r/earth-civ5/56x36': { x: 33, y: 9 },
+        'hex-odd-r/earth-civ5/66x42': { x: 35, y: 16 },
+        'hex-odd-r/earth-civ5/80x52': { x: 46, y: 14 },
+        'hex-odd-r/earth-civ5/104x64': { x: 56, y: 21 },
+        'hex-odd-r/earth-civ5/128x80': { x: 70, y: 26 },
+      },
+    ],
+    [
+      Dutch,
+      {
+        '80x50': { x: 33, y: 15 },
+        '104x65': { x: 44, y: 19 },
+        '128x80': { x: 55, y: 24 },
+        'hex-odd-r/earth/56x36': { x: 24, y: 10 },
+        'hex-odd-r/earth/66x42': { x: 28, y: 12 },
+        'hex-odd-r/earth/80x52': { x: 34, y: 15 },
+        'hex-odd-r/earth/104x64': { x: 44, y: 19 },
+        'hex-odd-r/earth/128x80': { x: 55, y: 24 },
+        'hex-odd-r/earth-civ5/56x36': { x: 26, y: 8 },
+        'hex-odd-r/earth-civ5/66x42': { x: 28, y: 9 },
+        'hex-odd-r/earth-civ5/80x52': { x: 37, y: 11 },
+        'hex-odd-r/earth-civ5/104x64': { x: 47, y: 14 },
+        'hex-odd-r/earth-civ5/128x80': { x: 57, y: 17 },
+      },
+    ],
+    [
+      Hittite,
+      {
+        '80x50': { x: 43, y: 19 },
+        '104x65': { x: 56, y: 25 },
+        '128x80': { x: 69, y: 31 },
+        'hex-odd-r/earth/56x36': { x: 31, y: 14 },
+        'hex-odd-r/earth/66x42': { x: 35, y: 16 },
+        'hex-odd-r/earth/80x52': { x: 43, y: 20 },
+        'hex-odd-r/earth/104x64': { x: 56, y: 24 },
+        'hex-odd-r/earth/128x80': { x: 69, y: 31 },
+        'hex-odd-r/earth-civ5/56x36': { x: 30, y: 12 },
+        'hex-odd-r/earth-civ5/66x42': { x: 38, y: 13 },
+        'hex-odd-r/earth-civ5/80x52': { x: 46, y: 17 },
+        'hex-odd-r/earth-civ5/104x64': { x: 60, y: 21 },
+        'hex-odd-r/earth-civ5/128x80': { x: 74, y: 26 },
+      },
+    ],
+    [
+      Iroquois,
+      {
+        '80x50': { x: 13, y: 16 },
+        '104x65': { x: 18, y: 21 },
+        '128x80': { x: 22, y: 26 },
+        'hex-odd-r/earth/56x36': { x: 10, y: 10 },
+        'hex-odd-r/earth/66x42': { x: 10, y: 13 },
+        'hex-odd-r/earth/80x52': { x: 13, y: 17 },
+        'hex-odd-r/earth/104x64': { x: 17, y: 21 },
+        'hex-odd-r/earth/128x80': { x: 22, y: 26 },
+        'hex-odd-r/earth-civ5/56x36': { x: 12, y: 8 },
+        'hex-odd-r/earth-civ5/66x42': { x: 14, y: 12 },
+        'hex-odd-r/earth-civ5/80x52': { x: 18, y: 14 },
+        'hex-odd-r/earth-civ5/104x64': { x: 26, y: 16 },
+        'hex-odd-r/earth-civ5/128x80': { x: 31, y: 24 },
+      },
+    ],
+    [
+      Korean,
+      {
+        '80x50': { x: 68, y: 17 },
+        '104x65': { x: 89, y: 23 },
+        '128x80': { x: 110, y: 28 },
+        'hex-odd-r/earth/56x36': { x: 48, y: 12 },
+        'hex-odd-r/earth/66x42': { x: 56, y: 14 },
+        'hex-odd-r/earth/80x52': { x: 68, y: 18 },
+        'hex-odd-r/earth/104x64': { x: 89, y: 22 },
+        'hex-odd-r/earth/128x80': { x: 110, y: 28 },
+        'hex-odd-r/earth-civ5/56x36': { x: 47, y: 9 },
+        'hex-odd-r/earth-civ5/66x42': { x: 55, y: 12 },
+        'hex-odd-r/earth-civ5/80x52': { x: 66, y: 17 },
+        'hex-odd-r/earth-civ5/104x64': { x: 85, y: 21 },
+        'hex-odd-r/earth-civ5/128x80': { x: 107, y: 26 },
+      },
+    ],
+    [
+      Mayan,
+      {
+        '80x50': { x: 7, y: 24 },
+        '104x65': { x: 9, y: 32 },
+        '128x80': { x: 11, y: 39 },
+        'hex-odd-r/earth/56x36': { x: 4, y: 17 },
+        'hex-odd-r/earth/66x42': { x: 6, y: 20 },
+        'hex-odd-r/earth/80x52': { x: 6, y: 25 },
+        'hex-odd-r/earth/104x64': { x: 9, y: 31 },
+        'hex-odd-r/earth/128x80': { x: 11, y: 39 },
+        'hex-odd-r/earth-civ5/56x36': { x: 9, y: 13 },
+        'hex-odd-r/earth-civ5/66x42': { x: 10, y: 17 },
+        'hex-odd-r/earth-civ5/80x52': { x: 15, y: 25 },
+        'hex-odd-r/earth-civ5/104x64': { x: 20, y: 31 },
+        'hex-odd-r/earth-civ5/128x80': { x: 24, y: 35 },
+      },
+    ],
+    [
+      Ottoman,
+      {
+        '80x50': { x: 43, y: 17 },
+        '104x65': { x: 54, y: 23 },
+        '128x80': { x: 68, y: 30 },
+        'hex-odd-r/earth/56x36': { x: 31, y: 13 },
+        'hex-odd-r/earth/66x42': { x: 34, y: 16 },
+        'hex-odd-r/earth/80x52': { x: 42, y: 18 },
+        'hex-odd-r/earth/104x64': { x: 54, y: 25 },
+        'hex-odd-r/earth/128x80': { x: 66, y: 31 },
+        'hex-odd-r/earth-civ5/56x36': { x: 29, y: 11 },
+        'hex-odd-r/earth-civ5/66x42': { x: 34, y: 17 },
+        'hex-odd-r/earth-civ5/80x52': { x: 47, y: 16 },
+        'hex-odd-r/earth-civ5/104x64': { x: 57, y: 20 },
+        'hex-odd-r/earth-civ5/128x80': { x: 67, y: 26 },
+      },
+    ],
+    [
+      HolyRoman,
+      {
+        '80x50': { x: 35, y: 15 },
+        '104x65': { x: 45, y: 20 },
+        '128x80': { x: 56, y: 25 },
+        'hex-odd-r/earth/56x36': { x: 28, y: 11 },
+        'hex-odd-r/earth/66x42': { x: 29, y: 12 },
+        'hex-odd-r/earth/80x52': { x: 35, y: 16 },
+        'hex-odd-r/earth/104x64': { x: 45, y: 20 },
+        'hex-odd-r/earth/128x80': { x: 55, y: 25 },
+        'hex-odd-r/earth-civ5/56x36': { x: 26, y: 9 },
+        'hex-odd-r/earth-civ5/66x42': { x: 30, y: 9 },
+        'hex-odd-r/earth-civ5/80x52': { x: 38, y: 11 },
+        'hex-odd-r/earth-civ5/104x64': { x: 47, y: 17 },
+        'hex-odd-r/earth-civ5/128x80': { x: 58, y: 19 },
       },
     ],
   ];

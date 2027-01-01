@@ -4,6 +4,7 @@ import { CivilizationRegistry } from '@civ-clone/core-civilization/CivilizationR
 import { LeaderRegistry } from '@civ-clone/core-civilization/LeaderRegistry';
 import { TraitRegistry } from '@civ-clone/core-civilization/TraitRegistry';
 import Civilization from '@civ-clone/core-civilization/Civilization';
+import Leader from '@civ-clone/core-civilization/Leader';
 /** The registries `register` fills, named after `Game`'s slots, so a loader can pass its game. */
 export interface Registries {
   attributes: AttributeRegistry;
@@ -13,8 +14,7 @@ export interface Registries {
   traits: TraitRegistry;
 }
 /**
- * The civilizations of the catalogue that `game` hasn't got: those its rule set registered are left to it, with their
- *  own leaders and attitudes.
+ * The civilizations of the catalogue that `game` hasn't got: those its rule set registered are left to it.
  */
 export declare const lacking: (
   civilizationRegistry?: CivilizationRegistry
@@ -31,9 +31,17 @@ export declare const claimCityName: (
   CivilizationType: typeof Civilization
 ) => boolean;
 /**
- * Each civilization the game's rules lack, its leaders and their attitudes, into `game`'s registries, in the
- *  catalogue's order, with the attributes and city names of those whose packages register none (`classOnly`), but
- *  for a city name another civilization has (`claimCityName`). Returns the civilizations added, for the glue packages to give them what their rule set needs.
+ * The leaders `game` hasn't got, of the civilizations it has: every one of those the add-on brought, and for one the
+ *  rules have, any they lack (Peter the Great, beside Stalin), after the rules' own.
+ */
+export declare const lackingLeaders: (
+  game: Pick<Registries, 'civilizations' | 'leaders'>
+) => (typeof Leader)[];
+/**
+ * Each civilization the game's rules lack, into `game`'s registries, in the catalogue's order, with the attributes and
+ *  city names of those whose packages register none (`classOnly`), but for a city name another civilization has
+ *  (`claimCityName`); and the leaders it lacks, of those and of the rules' own (`lackingLeaders`), with their attitudes.
+ *  Returns the civilizations added, for the glue packages to give them what their rule set needs.
  */
 export declare const register: (game?: Registries) => (typeof Civilization)[];
 export default register;

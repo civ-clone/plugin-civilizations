@@ -55,6 +55,15 @@ import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
+import Arabian from '@civ-clone/base-civilizations/Arabian/Arabian';
+import Byzantine from '@civ-clone/base-civilizations/Byzantine/Byzantine';
+import Dutch from '@civ-clone/base-civilizations/Dutch/Dutch';
+import Hittite from '@civ-clone/base-civilizations/Hittite/Hittite';
+import Iroquois from '@civ-clone/base-civilizations/Iroquois/Iroquois';
+import Korean from '@civ-clone/base-civilizations/Korean/Korean';
+import Mayan from '@civ-clone/base-civilizations/Mayan/Mayan';
+import Ottoman from '@civ-clone/base-civilizations/Ottoman/Ottoman';
+import HolyRoman from '@civ-clone/base-civilizations/HolyRoman/HolyRoman';
 
 /**
  * The tradition each civilization's buildings are built in, for the 3D map (`BuildingStyle`): as Civilization II draws
@@ -111,6 +120,15 @@ export const buildingStyles: readonly [typeof Civilization, BuildingStyle][] = [
   [Danish, 'timber'],
   [Irish, 'stone'],
   [Finnish, 'timber'],
+  [Arabian, 'stone'],
+  [Byzantine, 'stone'],
+  [Dutch, 'timber'],
+  [Hittite, 'earthen'],
+  [Iroquois, 'earthen'],
+  [Korean, 'eastern'],
+  [Mayan, 'earthen'],
+  [Ottoman, 'stone'],
+  [HolyRoman, 'timber'],
 ];
 
 // The Civilizations add-on's worker part, after the game's worker rules: each civilization it brought gets its

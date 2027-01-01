@@ -47,6 +47,15 @@ import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
+import Arabian from '@civ-clone/base-civilizations/Arabian/Arabian';
+import Byzantine from '@civ-clone/base-civilizations/Byzantine/Byzantine';
+import Dutch from '@civ-clone/base-civilizations/Dutch/Dutch';
+import Hittite from '@civ-clone/base-civilizations/Hittite/Hittite';
+import Iroquois from '@civ-clone/base-civilizations/Iroquois/Iroquois';
+import Korean from '@civ-clone/base-civilizations/Korean/Korean';
+import Mayan from '@civ-clone/base-civilizations/Mayan/Mayan';
+import Ottoman from '@civ-clone/base-civilizations/Ottoman/Ottoman';
+import HolyRoman from '@civ-clone/base-civilizations/HolyRoman/HolyRoman';
 
 import {
   AttributeRegistry,
@@ -131,6 +140,15 @@ export const borrowedThemes: Map<typeof Civilization, typeof Civilization> =
     [Danish, German],
     [Irish, English],
     [Finnish, Russian],
+    [Arabian, Egyptian],
+    [Byzantine, Greek],
+    [Dutch, English],
+    [Hittite, Babylonian],
+    [Iroquois, Aztec],
+    [Korean, Chinese],
+    [Mayan, Aztec],
+    [Ottoman, Babylonian],
+    [HolyRoman, German],
   ]);
 
 /** A national theme for each of `civilizations`, the add-on's that the game didn't have. */

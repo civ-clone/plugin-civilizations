@@ -56,6 +56,7 @@ import Timurid from '@civ-clone/base-civilizations/Timurid/Timurid';
 import Tuvan from '@civ-clone/base-civilizations/Tuvan/Tuvan';
 import Ukrainian from '@civ-clone/base-civilizations/Ukrainian/Ukrainian';
 import Yoruba from '@civ-clone/base-civilizations/Yoruba/Yoruba';
+import HolyRoman from '@civ-clone/base-civilizations/HolyRoman/HolyRoman';
 
 /**
  * What Civilization III's rules say of each of their own civilizations, for those they haven't got: the two things it's
@@ -159,6 +160,7 @@ export const profiles: [
   [Danish, ['commercial', 'seafaring'], Monarchy, Fascism, 'european'],
   [Irish, ['religious', 'agricultural'], Republic, Fascism, 'european'],
   [Finnish, ['scientific', 'agricultural'], Democracy, Communism, 'european'],
+  [HolyRoman, ['militaristic', 'religious'], Monarchy, Republic, 'european'],
 ];
 
 export default profiles;

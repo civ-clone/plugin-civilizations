@@ -39,6 +39,15 @@ const Timurid_1 = __importDefault(require("@civ-clone/base-civilizations/Timurid
 const Tuvan_1 = __importDefault(require("@civ-clone/base-civilizations/Tuvan/Tuvan"));
 const Ukrainian_1 = __importDefault(require("@civ-clone/base-civilizations/Ukrainian/Ukrainian"));
 const Yoruba_1 = __importDefault(require("@civ-clone/base-civilizations/Yoruba/Yoruba"));
+const Arabian_1 = __importDefault(require("@civ-clone/base-civilizations/Arabian/Arabian"));
+const Byzantine_1 = __importDefault(require("@civ-clone/base-civilizations/Byzantine/Byzantine"));
+const Dutch_1 = __importDefault(require("@civ-clone/base-civilizations/Dutch/Dutch"));
+const Hittite_1 = __importDefault(require("@civ-clone/base-civilizations/Hittite/Hittite"));
+const Iroquois_1 = __importDefault(require("@civ-clone/base-civilizations/Iroquois/Iroquois"));
+const Korean_1 = __importDefault(require("@civ-clone/base-civilizations/Korean/Korean"));
+const Mayan_1 = __importDefault(require("@civ-clone/base-civilizations/Mayan/Mayan"));
+const Ottoman_1 = __importDefault(require("@civ-clone/base-civilizations/Ottoman/Ottoman"));
+const HolyRoman_1 = __importDefault(require("@civ-clone/base-civilizations/HolyRoman/HolyRoman"));
 const AttributeRegistry_1 = require("@civ-clone/core-civilization/AttributeRegistry");
 const Civilizations_2 = require("@civ-clone/civilizations/Civilizations");
 const added_1 = __importDefault(require("@civ-clone/civilizations/added"));
@@ -99,6 +108,15 @@ exports.borrowedThemes = new Map([
     [Danish_1.default, Civilizations_1.German],
     [Irish_1.default, Civilizations_1.English],
     [Finnish_1.default, Civilizations_1.Russian],
+    [Arabian_1.default, Civilizations_1.Egyptian],
+    [Byzantine_1.default, Civilizations_1.Greek],
+    [Dutch_1.default, Civilizations_1.English],
+    [Hittite_1.default, Civilizations_1.Babylonian],
+    [Iroquois_1.default, Civilizations_1.Aztec],
+    [Korean_1.default, Civilizations_1.Chinese],
+    [Mayan_1.default, Civilizations_1.Aztec],
+    [Ottoman_1.default, Civilizations_1.Babylonian],
+    [HolyRoman_1.default, Civilizations_1.German],
 ]);
 /** A national theme for each of `civilizations`, the add-on's that the game didn't have. */
 const registerNationalThemes = (attributeRegistry = AttributeRegistry_1.instance, civilizations = added_1.default) => [...exports.borrowedThemes]

@@ -10,7 +10,6 @@ import { leaderTraits, startingAdvances } from '../profiles';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import Danish from '@civ-clone/base-civilizations/Danish/Danish';
 import Leader from '@civ-clone/core-civilization/Leader';
-import Player from '@civ-clone/core-player/Player';
 import { advanceTable } from '@civ-clone/civ4/science/advanceTable';
 import { instance as attributeRegistryInstance } from '@civ-clone/core-civilization/AttributeRegistry';
 import { instance as cityNameRegistryInstance } from '@civ-clone/core-civilization/CityNameRegistry';
@@ -27,8 +26,10 @@ import '../index';
 
 const names = (types: { name: string }[]): string[] =>
     types.map(({ name }) => name).sort(),
-  leadersOf = (CivilizationType: typeof Civilization): (typeof Leader)[] =>
-    leaderRegistryInstance.getByCivilization(CivilizationType),
+  leadersOf = (CivilizationType: object): (typeof Leader)[] =>
+    leaderRegistryInstance.getByCivilization(
+      CivilizationType as typeof Civilization
+    ) as unknown as (typeof Leader)[],
   traitsOf = (LeaderType: typeof Leader): string[] | undefined =>
     knownLeader(new (LeaderType as any)() as Leader)?.traits;
 
@@ -71,7 +72,7 @@ describe('civilizations-civ4', (): void => {
     );
     brought.forEach((leader) =>
       expect(
-        traitRegistryInstance.getByLeader(leader),
+        traitRegistryInstance.getByLeader(leader as any),
         leader.name
       ).to.have.lengthOf(3)
     );
@@ -117,7 +118,7 @@ describe('civilizations-civ4', (): void => {
     expect(
       civilizationOf({
         civilization: () => new (Danish as any)(),
-      } as unknown as Player)?.freeTechs
+      } as unknown as Parameters<typeof civilizationOf>[0])?.freeTechs
     ).to.eql({ Fishing: 1, Agriculture: 1 });
   });
 

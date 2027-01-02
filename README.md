@@ -53,7 +53,8 @@ has Isabella I's.
 Civilization II has 21 civilizations of its own, so with its rules the add-on brings the other 52. Civilization III has
 31, and gets the other 42. None of those has a unit of its own, so a golden age comes to them only from Wonders.
 Civilization IV has 34, with 52 leaders, and gets the other 39, and 185 leaders besides. None of those has a unit or
-a building of its own, and its computer players take each of them to be of an ordinary temper.
+a building of its own, and its computer players take each to be of an ordinary
+temper towards others: how they build and expand goes by the add-on's attitudes.
 
 City states are an add-on of their own, [plugin-city-states](https://github.com/civ-clone/plugin-city-states). Neither needs
 the other, and with both ticked any of these civilizations can be a city state.

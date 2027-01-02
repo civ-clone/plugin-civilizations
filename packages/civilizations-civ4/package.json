@@ -1,0 +1,26 @@
+{
+  "name": "@civ-clone/civilizations-civ4",
+  "version": "0.5.0",
+  "description": "What Civilization IV's rules need of the civilizations and leaders the Civilizations add-on brings: what each civilization knows from the start, and what each leader is good at. Part of any game that has both, and of no other.",
+  "main": "index.js",
+  "repository": "git@github.com:civ-clone/plugin-civilizations.git",
+  "author": "dom111 <dom111@users.noreply.github.com>",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "civilization",
+    "civ-clone-plugin"
+  ],
+  "civ-clone": {
+    "when": [
+      "@civ-clone/civilizations",
+      "@civ-clone/civ4"
+    ]
+  },
+  "peerDependencies": {
+    "@civ-clone/base-civilizations": "^0.1.2",
+    "@civ-clone/civ4": "*",
+    "@civ-clone/civilizations": "^0.5.0",
+    "@civ-clone/core-civilization": "^0.1.9"
+  }
+}
